@@ -49,6 +49,11 @@ function ProjectCard({ project, index, onOpenCase }) {
               ))}
             </ul>
             <div className="flex flex-wrap items-center gap-3">
+              {project.comingSoon && (
+                <span className="coming-soon-shimmer rounded-full border border-border px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-ink-muted">
+                  Coming soon
+                </span>
+              )}
               {project.caseStudy && (
                 <button
                   type="button"
@@ -96,7 +101,15 @@ export default function WorkSection() {
   const [openProject, setOpenProject] = useState(null)
 
   // Covered-card sink: while the next card slides over inside the inner
-  // scroller, the previous card scales down and dims.
+  // scroller, the previous card scales down and fades out.
+  //
+  // The fade must reach 0, not a partial value: every slot is sticky at the
+  // same top, so a card left at 50% is still sitting directly under the next
+  // one — and the moment that next card starts its own fade, the buried card
+  // shows straight through it (two titles ghosting over each other, worse with
+  // each card added). Opacity is also weighted to the back of the scrub so the
+  // outgoing card stays solid while it's still visible above the incoming one,
+  // and only vanishes once it's actually covered.
   useGSAP(
     () => {
       // Element, not selector, for the scroller (selector strings resolve
@@ -108,19 +121,24 @@ export default function WorkSection() {
         slots.forEach((slot, i) => {
           if (i === 0) return
           const covered = slots[i - 1].querySelector('article')
-          gsap.to(covered, {
-            scale: 0.92,
-            opacity: 0.5,
-            transformOrigin: 'center top',
-            ease: 'none',
+          const tl = gsap.timeline({
             scrollTrigger: {
               trigger: slot,
               scroller,
               start: 'top bottom',
               end: 'top top',
               scrub: 0.4,
+              // Slot heights follow the viewport, so re-measure on refresh.
+              invalidateOnRefresh: true,
             },
           })
+          tl.to(covered, {
+            scale: 0.92,
+            transformOrigin: 'center top',
+            ease: 'none',
+            duration: 1,
+          }, 0)
+          tl.to(covered, { opacity: 0, ease: 'none', duration: 0.45 }, 0.55)
         })
       })
     },

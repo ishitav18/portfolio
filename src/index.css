@@ -168,6 +168,16 @@ body {
   cursor: none !important;
 }
 
+/* Images are natively draggable, and an HTML5 drag emits no pointer events at
+   all — so grabbing any image stranded the custom cursor mid-page and left a
+   ghost image trailing the mouse. Nothing here is meant to be dragged out of
+   the page. The `draggable={false}` attributes cover browsers that ignore
+   -webkit-user-drag. */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
 /* Hide scrollbars but keep scrollability. */
 .no-scrollbar {
   scrollbar-width: none;

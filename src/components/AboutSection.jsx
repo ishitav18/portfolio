@@ -1,53 +1,14 @@
-import { useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
 import { about, experience } from '../data/content.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
-import SmartImage from './SmartImage.jsx'
-
-gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 export default function AboutSection() {
   // Repeat enough that one loop-unit (half the track) always exceeds the
   // viewport, so the marquee never shows a gap and loops seamlessly at -50%.
   const marqueeBrands = Array.from({ length: 6 }).flatMap(() => about.brands)
   const titleRef = useScrollReveal({ y: 24 })
-  const sectionRef = useRef(null)
-  const portraitRef = useRef(null)
-
-  // Portrait drifts and tilts as the section passes through the viewport.
-  useGSAP(
-    () => {
-      // Element, not selector: strings are scoped to this useGSAP context
-      // and would never match the ancestor scroller.
-      const scroller = document.querySelector('[data-scroll-root]')
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          portraitRef.current,
-          { y: 70, rotate: -3 },
-          {
-            y: -70,
-            rotate: 2,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              scroller,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.5,
-            },
-          },
-        )
-      })
-    },
-    { scope: sectionRef },
-  )
 
   return (
     <section
-      ref={sectionRef}
       id="about"
       data-section="about"
       className="relative z-10 snap-start bg-surface-1 min-h-dvh md:h-dvh md:overflow-hidden flex flex-col justify-center gap-10 md:gap-8 py-24 md:py-8"
@@ -70,46 +31,34 @@ export default function AboutSection() {
               {about.body}
             </p>
             <div className="flex items-center gap-4">
-              <button
-                type="button"
-                className="rounded-full bg-action-bg px-5 py-2.5 font-sans text-sm font-medium text-action-text transition-colors hover:bg-action-bg-hover"
+              <a
+                href={about.moreCtaHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-action-bg px-5 py-2.5 font-sans text-sm font-medium text-action-text transition-colors hover:bg-action-bg-hover"
               >
                 {about.moreCta}
-              </button>
-              {about.comingSoon && (
-                <span className="coming-soon-shimmer rounded-full border border-border px-3 py-1 font-mono text-[9px] uppercase tracking-widest text-ink-muted">
-                  Coming soon
-                </span>
-              )}
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </a>
             </div>
           </div>
-          <div className="flex flex-col gap-5">
-            <div
-              ref={portraitRef}
-              className="relative mx-auto aspect-[4/5] w-full max-w-[320px] md:max-h-[38dvh] overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-tone-mint via-[#e6efd8] to-[#dcebf3] shadow-float will-change-transform"
-            >
-              <SmartImage src={about.portraitImage} alt="Portrait of Ishita" imgClassName="object-cover">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="rounded-lg bg-black/55 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-white">
-                    portrait placeholder
-                  </span>
+          {/* With the portrait gone this column is the timeline alone, so it
+              fills the column instead of sitting in a narrow centred block. */}
+          <ul className="flex w-full flex-col divide-y divide-border">
+            {experience.map((job) => (
+              <li key={job.role + job.org} className="flex items-baseline justify-between gap-4 py-3">
+                <div>
+                  <p className="font-sans text-sm font-medium text-ink">{job.role}</p>
+                  <p className="font-sans text-xs text-ink-muted">{job.org}</p>
                 </div>
-              </SmartImage>
-            </div>
-            <ul className="mx-auto w-full max-w-[420px] flex flex-col divide-y divide-border">
-              {experience.map((job) => (
-                <li key={job.role + job.org} className="flex items-baseline justify-between gap-4 py-2.5">
-                  <div>
-                    <p className="font-sans text-sm font-medium text-ink">{job.role}</p>
-                    <p className="font-sans text-xs text-ink-muted">{job.org}</p>
-                  </div>
-                  <p className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-ink-subtle">
-                    {job.period}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+                <p className="shrink-0 font-mono text-[10px] uppercase tracking-wide text-ink-subtle">
+                  {job.period}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -138,6 +87,7 @@ export default function AboutSection() {
                   <img
                     src={brand.logo}
                     alt={brand.name}
+                    draggable={false}
                     className="h-8 w-auto max-w-[160px] object-contain"
                   />
                 ) : (

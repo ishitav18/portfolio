@@ -10,7 +10,8 @@ export const site = {
   years: '2+ years',
   city: 'Based in India', // TODO: confirm city
   email: 'ishita9839@gmail.com',
-  resumeUrl: '', // TODO: drop resume PDF in public/ and set e.g. './ishita-resume.pdf'
+  // Opens the Drive preview in a new tab (see the Resume item in SideNav).
+  resumeUrl: 'https://drive.google.com/file/d/1eucAlmr-oVFv1MgtSdbBVb-baAOXucY-/view?usp=sharing',
   photo: './images/profile.webp', // hero polaroid photo
   year: new Date().getFullYear(),
 }
@@ -61,7 +62,10 @@ export const navItems = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Selected work — Ishita's three case studies.
+// Selected work — shipped case studies newest first, then the in-progress
+// card last. `comingSoon: true` swaps the CTA row for a shimmering "Coming
+// soon" pill (see WorkSection); such entries have no caseStudy until the
+// write-up is ready.
 // caseStudy copy drafted from Ishita's Framer portfolio taglines + shipped
 // screens. TODO: Ishita should fact-check and add real metrics where known.
 export const projects = [
@@ -80,6 +84,17 @@ export const projects = [
     tone: 'from-[#99f6e4] to-[#d9f99d]',
     image: './images/massive-charging.png',
     caseStudy: {
+      // Three ways a case study can be shown, in priority order:
+      //   `preview`  — a self-hosted full-page snapshot, scrolled inside the
+      //                modal. Used for Notion, which sends
+      //                `x-frame-options: SAMEORIGIN` + `frame-ancestors 'self'
+      //                …notion.com` and so can never be framed directly.
+      //   `embedUrl` — a URL that does permit framing, loaded in an iframe.
+      //   neither    — the written sections below.
+      // `url` is the canonical original, always offered as "Open original".
+      // Snapshots are regenerated with scripts/capture-case-studies.mjs.
+      url: 'https://night-piccolo-5b2.notion.site/Redesigning-an-EV-Charging-Ecosystem-3a2585cc45a58010b937fdb69e797112',
+      preview: './case-studies/ev-charging.webp',
       intro:
         'As EV adoption continues to grow, users expect charging experiences to be as seamless as traditional fueling.',
       meta: [
@@ -121,6 +136,8 @@ export const projects = [
     tone: 'from-[#bae6fd] to-[#99f6e4]',
     image: './images/cpo-admin.png',
     caseStudy: {
+      url: 'https://night-piccolo-5b2.notion.site/CPO-Admin-Hub-Operator-Apps-3a2585cc45a5803eb72ee841a44cf519',
+      preview: './case-studies/cpo-admin.webp',
       intro: 'Modernizing the operational experience for EV charging management.',
       meta: [
         { label: 'Role', value: 'Product Designer' },
@@ -160,6 +177,10 @@ export const projects = [
     tone: 'from-[#d9f99d] to-[#fde68a]',
     image: './images/orgamify.png',
     caseStudy: {
+      url: 'https://www.behance.net/gallery/230623627/Ecommerce-website-uiux-design-casestudy',
+      // Behance's gallery page sends x-frame-options: SAMEORIGIN, but its
+      // /embed/project/<id> endpoint sends none — that's the framable one.
+      embedUrl: 'https://www.behance.net/embed/project/230623627?ilo0=1',
       intro:
         'Orgamify is a platform that makes sustainable gardening easy, accessible and stylish by offering high-quality, eco-friendly gardening products.',
       meta: [
@@ -188,15 +209,30 @@ export const projects = [
       ],
     },
   },
+  {
+    // Sits last and is still in progress, so the meta line reads "Upcoming"
+    // instead of a year — a year here would look out of order after 2024.
+    year: 'Upcoming',
+    title: 'Fleet Management System: one view for drivers and managers',
+    tags: ['PRODUCT DESIGN', 'MOBILE APP', 'DASHBOARD'],
+    highlights: [
+      'End-to-end design across the driver app and the manager dashboard',
+      'Operational workflows simplified, key data insights organized up front',
+    ],
+    link: null,
+    comingSoon: true,
+    tone: 'from-[#fde68a] to-[#bae6fd]',
+    image: './images/fleet-management.png',
+    caseStudy: null,
+  },
 ]
 
 export const about = {
   kicker: 'LITTLE ABOUT ME',
   title: ['2+ years in, designing', 'products with purpose.'],
   body: 'Ishita is a product designer currently at Massive Charging, crafting user-first digital products where every interaction is designed with purpose, clarity and measurable impact. Before that she designed across fintech and future-tech at Politech Future Solution, Credochain and RevoltronX.',
-  moreCta: 'More about me',
-  comingSoon: true,
-  portraitImage: './images/profile.webp', // About portrait
+  moreCta: 'Creatives',
+  moreCtaHref: 'https://www.behance.net/gallery/252963181/Creatives',
   brandsKicker: 'COMPANIES I HAVE WORKED WITH',
   // `logo` is a path in public/images; null renders the name as text (RevoltronX).
   brands: [
@@ -224,10 +260,10 @@ export const contact = {
   socialsKicker: 'ALSO FIND ME ON',
   // Rendered as circular icon buttons (see SocialLinks.jsx). `platform` picks
   // the icon; supported: linkedin, instagram, behance, dribbble, figma,
-  // github, x. Add a row to show another. TODO: paste the real profile URLs.
+  // github, x. Add a row to show another.
   socials: [
-    { platform: 'linkedin', label: 'LinkedIn', href: '' },
-    { platform: 'instagram', label: 'Instagram', href: '' },
+    { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/ishita18/' },
+    { platform: 'behance', label: 'Behance', href: 'https://www.behance.net/ishiita' },
   ],
   builtWith: 'Built with an AI agent team and Claude Code',
 }

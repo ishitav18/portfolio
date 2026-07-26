@@ -14,6 +14,7 @@ export default function SmartImage({ src, alt = '', imgClassName = 'object-cover
         <img
           src={src}
           alt={alt}
+          draggable={false}
           loading="lazy"
           onLoad={() => setLoaded(true)}
           onError={() => setLoaded(false)}

@@ -12,11 +12,22 @@ export default function CursorPointer() {
   const handRef = useRef(null)
 
   useEffect(() => {
-    if (!window.matchMedia('(min-width: 768px) and (pointer: fine)').matches) return
     const wrap = wrapRef.current
-    document.documentElement.classList.add('custom-cursor')
+    const mq = window.matchMedia('(min-width: 768px) and (pointer: fine)')
+    let attached = false
 
     const onMove = (e) => {
+      // A hybrid laptop reports `pointer: fine` but still emits touch pointers.
+      if (e.pointerType === 'touch') return
+      // Over an iframe (the framed case study) the parent document stops
+      // receiving pointer events, so the arrow would sit frozen at the frame's
+      // edge while the real cursor moves inside it. Hide ours instead — the
+      // iframe's own document isn't under .custom-cursor, so the native cursor
+      // is already showing in there.
+      if (e.target instanceof Element && e.target.tagName === 'IFRAME') {
+        wrap.style.opacity = '0'
+        return
+      }
       wrap.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
       wrap.style.opacity = '1'
       const interactive = e.target instanceof Element && e.target.closest(INTERACTIVE)
@@ -26,12 +37,45 @@ export default function CursorPointer() {
     const onLeave = () => {
       wrap.style.opacity = '0'
     }
-    window.addEventListener('mousemove', onMove, { passive: true })
-    document.documentElement.addEventListener('mouseleave', onLeave)
-    return () => {
+
+    const attach = () => {
+      if (attached) return
+      attached = true
+      document.documentElement.classList.add('custom-cursor')
+      // pointermove, NOT mousemove. GSAP Draggable calls preventDefault() on
+      // pointerdown, and per the Pointer Events spec that suppresses the
+      // compatibility mouse events for the rest of the gesture — so mousemove
+      // goes silent the moment a drag starts and the cursor freezes until the
+      // drop. pointermove keeps firing throughout.
+      window.addEventListener('pointermove', onMove, { passive: true })
+      document.documentElement.addEventListener('pointerleave', onLeave)
+      // Focus moving into an iframe or another window leaves the arrow stranded.
+      window.addEventListener('blur', onLeave)
+    }
+    const detach = () => {
+      if (!attached) return
+      attached = false
+      // Must come off together: .custom-cursor forces `cursor: none` while the
+      // arrow itself is `hidden md:block`, so leaving the class on below 768px
+      // would leave the window with no cursor at all.
       document.documentElement.classList.remove('custom-cursor')
-      window.removeEventListener('mousemove', onMove)
-      document.documentElement.removeEventListener('mouseleave', onLeave)
+      window.removeEventListener('pointermove', onMove)
+      document.documentElement.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('blur', onLeave)
+    }
+
+    // Re-evaluated continuously, not just at mount, so resizing across the
+    // breakpoint (or plugging in a mouse) doesn't strand either state.
+    // attach/detach are idempotent, so syncing on plain `resize` as well as on
+    // the media-query change costs nothing and doesn't rely on `change` firing.
+    const sync = () => (mq.matches ? attach() : detach())
+    sync()
+    mq.addEventListener('change', sync)
+    window.addEventListener('resize', sync, { passive: true })
+    return () => {
+      mq.removeEventListener('change', sync)
+      window.removeEventListener('resize', sync)
+      detach()
     }
   }, [])
 
