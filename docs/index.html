@@ -1,49 +1,1121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f4ef" />
-    <meta name="author" content="Ishita" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishita — Product Designer</title>
+<meta name="claude:search" content="A personal portfolio homepage for a product designer, built from a Figma design. Visitors browse a hero introduction, a sliding carousel of selected case-study covers, a work-experience timeline and a contact footer. Brick red, powder blue and warm beige blocks with handwritten script headings, like a designer's portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Arsenal+SC&family=Mali:wght@600&family=Mohave:wght@700&family=Montserrat:wght@600&family=Playfair+Display:wght@700&family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=TASA+Orbiter:wght@500&family=Taprom&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal, playful-but-tidy — a designer saying hello.
+   IDEA: a printed portfolio folio — colour-blocked cover sheets you flip through.
+   PICTURE: the case-study covers, each a bordered sheet with red/blue corner bars.
+   COLOUR and TYPE: brick red #bd2f1b, powder blue #c6d4df, beige #e4e0d4 on white; Taprom script, DM Sans, Allison, TASA Orbiter.
+   LAYOUT: Figma's 1330px frame — hero, beige work band, white experience band, red footer. */
+:root{color-scheme:light;--red:#bd2f1b;--red2:#c02c1e;--blue:#c6d4df;--beige:#e4e0d4;--grey:#889199;--ink:#0c0c0c;--muted:#5e5e5e;--script:'Taprom','Dancing Script',cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1330px;margin:0 auto;position:relative}
+.h2{font:500 clamp(26px,2.5vw,33px)/1.3 'TASA Orbiter','DM Sans',sans-serif;text-align:center;margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-    <title>Ishita — Product Designer</title>
-    <meta
-      name="description"
-      content="Ishita — Product Designer with 2+ years crafting user-first digital products. Selected work and experience."
-    />
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 1px 0 #eee}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:10px clamp(16px,7.8%,104px)}
+.logo{display:block;width:clamp(64px,10.3vw,137px);flex:none;transition:width .3s,transform .4s}
+.nav.scrolled .logo{width:72px}
+.logo:hover{transform:rotate(-8deg) scale(1.05)}
+.logo img{width:100%;height:auto;display:block}
+.links{display:flex;gap:23px;margin-left:auto;margin-right:auto;list-style:none;padding:0}
+.links a{font:clamp(22px,2.3vw,30px)/1 var(--script);color:var(--grey);text-decoration:none;position:relative;padding:8px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover,.links a.on{color:var(--red)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.resume{flex:none;background:var(--red);padding:4px 6px;display:inline-flex;text-decoration:none}
+.resume span{background:#fff;color:var(--red2);font:24.6px/1 var(--script);padding:9px 30px;transition:background .2s,color .2s}
+.resume:hover span{background:var(--red);color:#fff}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px}
+.burger i{display:block;height:2px;background:var(--red);margin:6px 0;transition:transform .25s,opacity .25s}
+@media(max-width:860px){
+  .burger{display:block}
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;gap:4px;margin:0;background:#fff;padding:12px 0 20px;box-shadow:0 12px 20px rgba(0,0,0,.06);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+  .nav.open .links{opacity:1;transform:none;pointer-events:auto}
+  .links a{display:block;padding:10px 16px}
+  .resume{margin-left:auto}.burger{margin-left:0}
+  .nav.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav.open .burger i:nth-child(2){opacity:0}
+  .nav.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+}
+@media(max-width:480px){.resume span{font-size:19px;padding:8px 16px}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Home"><img src="assets/logo.png" alt="Orange cat in a fruit hood, Ishita's logo"></a>
+    <ul class="links" id="links">
+      <li><a href="#home" data-s="home">Home</a></li>
+      <li><a href="#work" data-s="work">Work</a></li>
+      <li><a href="#digital-bloom" data-s="digital-bloom">Digital Bloom</a></li>
+      <li><a href="#about-me" data-s="about-me">About me</a></li>
+    </ul>
+    <a class="resume" href="https://drive.google.com/file/d/1vpQGdgYLpZMVyDDM_K5NXabA_VDWHm38/view?usp=drivesdk" target="_blank" rel="noopener"><span>Resume</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<main id="vHome">
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,670px) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(40px,7vw,90px) clamp(20px,9%,120px) clamp(60px,8vw,118px)}
+.hola{font:clamp(56px,5.6vw,74px)/1.1 'Allison',cursive;color:#6c6c6c;margin:0;display:inline-block;transform-origin:20% 80%;animation:wave 2.4s ease-in-out .6s 2}
+@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}}
+.name{font:700 clamp(34px,3.3vw,43.5px)/0.9 'DM Sans',sans-serif;margin:8px 0 10px;color:#0a0a0a}
+.role{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:500;text-decoration:none;padding:2px 8px 2px 4px;border-radius:16px;transition:background .2s}
+.chip:hover{background:#f6e8e6}
+.chip img{width:27px;height:27px}
+.bio{color:var(--muted);margin:10px 0 0;max-width:62ch}
+.stack{position:relative;justify-self:end;width:min(336px,100%);aspect-ratio:336/371;cursor:pointer}
+.stack div{position:absolute;inset:4% 4% 2% 2%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stack .b{background:#b5c8d0;transform:rotate(-4.46deg) translate(6%,-2%)}
+.stack .f{background:#fff;border:1px solid #b1acac;transform:rotate(1.43deg) translate(-4%,1%);display:grid;place-items:center;overflow:hidden}
+.stack .f{padding:10px}
+.stack .f img{width:100%;height:100%;object-fit:cover;object-position:42% 45%;display:block;filter:grayscale(1);transition:filter .5s}
+.stack:hover .b,.stack.peek .b{transform:rotate(-9deg) translate(14%,-4%)}
+.stack:hover .f,.stack.peek .f{transform:rotate(4deg) translate(-8%,3%)}
+.stack:hover .f img,.stack.peek .f img{filter:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stack{justify-self:center;width:min(280px,80%)}}
+@media(min-width:1024px) and (max-width:1199px){.hero .wrap{grid-template-columns:minmax(0,1fr) 300px}.stack{width:300px}}
+@media(min-width:761px) and (max-width:1023px){.hero .wrap{grid-template-columns:1fr;justify-items:start}.stack{justify-self:center;width:min(320px,60%);margin-top:16px}}
+</style>
+<section class="hero" id="home" data-sec>
+  <div class="wrap">
+    <div>
+      <p class="hola">hola!</p>
+      <h1 class="name">I'm Ishita</h1>
+      <p class="role">Product Designer at <a class="chip" href="#massive-charging"><img src="assets/mc-icon.png" alt="">Massive charging</a></p>
+      <p class="bio">Based in India, with 2+ years of experience designing thoughtful digital experiences products where every interaction is designed with purpose.</p>
+    </div>
+    <div class="stack" id="stack" role="button" tabindex="0" aria-label="Photo of Ishita">
+      <div class="b"></div>
+      <div class="f"><img src="assets/hola.jpg" alt="Ishita smiling, seated on a woven chair, in black and white"></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Social share preview (Open Graph + Twitter). After deploy, uncomment
-         og:url and og:image with your real domain and a 1200×630 image, then
-         switch twitter:card to "summary_large_image". -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ishita — Portfolio" />
-    <meta property="og:title" content="Ishita — Product Designer" />
-    <meta
-      property="og:description"
-      content="Product Designer with 2+ years crafting user-first digital products. Selected work and experience."
-    />
-    <!-- <meta property="og:url" content="https://your-domain.com/" /> -->
-    <!-- <meta property="og:image" content="https://your-domain.com/images/og-cover.png" /> -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ishita — Product Designer" />
-    <meta
-      name="twitter:description"
-      content="Product Designer with 2+ years crafting user-first digital products."
-    />
-    <script type="module" crossorigin src="./assets/index-BXsqwTuO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BBFuyEkw.css">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script>
-      // Apply the saved (or OS-preferred) theme before first paint.
-      try {
-        var t = localStorage.getItem('theme')
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.dataset.theme = 'dark'
-        }
-      } catch (e) {}
-    </script>
-  </body>
+<style>
+.work{background:var(--beige);padding:clamp(48px,5.7vw,76px) 0 clamp(56px,8vw,110px)}
+.work .h2{margin-bottom:clamp(28px,6vw,110px)}
+.rail{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(16px,calc((100% - 983px)/2)) 24px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(983px,100%);scroll-snap-align:center;aspect-ratio:983/636;position:relative;background:#fff;overflow:hidden;container-type:inline-size;transition:transform .4s,box-shadow .4s}
+.card:hover{box-shadow:0 18px 40px rgba(60,40,20,.12)}
+.card .bl,.card .bb{position:absolute;background:var(--c1)}
+.card .bl{left:0;top:0;width:12.1%;height:100%}
+.card .bb{left:0;bottom:0;width:48%;height:13.84%}
+.card .img{position:absolute;left:10.38%;top:18.07%;width:68.57%;height:68.12%;overflow:hidden}
+.card .img img,.card .img video{width:100%;height:100%;object-fit:cover;object-position:bottom;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card .img video{object-position:center top}
+.card:hover .img img,.card:hover .img video{transform:scale(1.04)}
+.card .img video{filter:grayscale(1);transition:filter .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .img video,.card:focus-within .img video{filter:none}
+.card .img img.col{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .img img.col,.card:focus-within .img img.col{opacity:1}
+@media(hover:none){.card.cur .img video{filter:none}.card.cur .img img.col{opacity:1}}
+.card.fms .img{left:12%;top:16.2%;width:70.1%;height:76%}
+.card.fms .img img{filter:blur(2px)}
+.card h3{position:absolute;left:13.4%;top:5.5%;width:40.3%;margin:0;font:3.09cqw/1.2 var(--script);font-weight:400;color:var(--t)}
+.card.c h3{text-align:center}
+.card .tag{position:absolute;left:71.9%;top:4%;width:25%;margin:0;font:1.765cqw/1.05 var(--script);color:var(--red)}
+.card .cap{position:absolute;left:3.56%;top:89.6%;width:36.6%;margin:0;font:500 1.765cqw/1.12 'DM Sans',sans-serif;color:var(--cap)}
+.card .btns{position:absolute;left:73.96%;bottom:4.4%;width:23.9%;background:var(--box);display:flex;flex-direction:column;gap:1.32cqw;align-items:center;justify-content:center;padding:2.44cqw}
+.card .btns a{width:100%;height:5.11cqw;background:#fff;color:var(--red2);display:grid;place-items:center;font:1.66cqw/1 var(--script);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.card .btns a:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+.card .btns a.off{cursor:default}.card .btns a.off:hover{background:#fff;color:var(--red2);transform:none}
+.r{--c1:var(--red);--t:var(--red);--cap:var(--blue);--box:var(--blue)}
+.u{--c1:var(--blue);--t:var(--grey);--cap:var(--red);--box:var(--red)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}
+.ctrl button.arw{width:48px;height:48px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer;font-size:22px;line-height:1;transition:.2s}
+.ctrl button.arw:hover:not(:disabled){background:var(--red);color:#fff}
+.ctrl button.arw:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button i{width:10px;height:10px;background:#bdb7a6;transition:.25s}
+.dots button[aria-current=true] i{background:var(--red);width:28px}
+@media(max-width:640px){
+  .rail{gap:16px}
+  .card{aspect-ratio:auto;display:flex;flex-direction:column;padding:20px 18px 0 34px;container-type:normal}
+  .card .bl{width:16px}.card .bb{display:none}
+  .card h3,.card .tag,.card .cap,.card .btns,.card .img{position:static;width:auto;height:auto}
+  .card h3{font-size:24px;text-align:left!important}
+  .card .tag{font-size:16px;margin:4px 0 12px}
+  .card .img{aspect-ratio:674/433;position:relative;left:auto;top:auto;width:auto;height:auto}
+  .card .cap{font-size:15px;color:var(--ink);margin:12px 0}
+  .card .btns{margin:6px 0 18px;padding:12px;gap:10px;flex-direction:row}
+  .card h3{margin-top:18px}
+  .card.fms .img{position:relative;left:auto;top:auto;width:auto;height:auto}
+  .card .btns a{height:48px;font-size:16px;flex:1}
+}
+</style>
+<section class="work" id="work" data-sec>
+  <h2 class="h2">Selected Work</h2>
+  <div class="rail" id="rail" tabindex="0" aria-label="Selected work, use arrow keys to browse"></div>
+  <div class="ctrl">
+    <button class="arw" id="prev" aria-label="Previous project">&larr;</button>
+    <div class="dots" id="dots"></div>
+    <button class="arw" id="next" aria-label="Next project">&rarr;</button>
+  </div>
+</section>
+
+<style>
+.exp{position:relative;padding:clamp(48px,6vw,79px) 0 clamp(60px,9vw,130px);overflow:hidden}
+.exp::before{content:"";position:absolute;left:-48px;top:127px;width:141px;height:546px;background:var(--blue)}
+.exp .h2{margin-bottom:clamp(36px,7vw,96px)}
+.rows{list-style:none;margin:0 auto;padding:0 clamp(20px,6vw,40px);max-width:922px;display:grid;gap:42px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 257px;gap:24px;align-items:center;cursor:default}
+.row h3{margin:0;font:400 clamp(24px,2.45vw,32.6px)/1.04 var(--script);color:var(--red);transition:transform .3s}
+.row .d{background:var(--blue);height:69px;display:flex;align-items:center;justify-content:center;font:800 clamp(17px,1.7vw,22.4px)/1 'DM Sans',sans-serif;color:var(--red2);white-space:nowrap;transition:background .3s,color .3s}
+.row:hover h3{transform:translateX(12px)}
+.row:hover .d{background:var(--red);color:#fff}
+.row.now .d::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;margin-right:10px;vertical-align:middle;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(max-width:640px){.exp::before{width:60px;left:-40px}.row{grid-template-columns:1fr;gap:10px;justify-items:center;text-align:center}.row .d{height:52px;justify-self:center;padding:0 20px}.rows{gap:30px;padding:0 28px}.row:hover h3{transform:none}}
+</style>
+<section class="exp" id="experience" data-sec>
+  <h2 class="h2">Work Experiences</h2>
+  <ol class="rows" id="rows"></ol>
+</section>
+
+<style>
+.foot{background:var(--red);color:#fff}
+.foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;min-height:348px;padding:150px 78px 74px 65px}
+.foot p{margin:0;font:clamp(24px,2.4vw,32px)/1.35 var(--script)}
+.mail{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mail a{font:clamp(24px,2.4vw,32px)/1.35 var(--script);text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.mail a:hover{background-size:100% 2px}
+.copy{border:1.5px solid #fff;background:none;color:#fff;font:500 14px 'DM Sans',sans-serif;padding:0 14px;height:44px;cursor:pointer;transition:.2s}
+.copy:hover{background:#fff;color:var(--red)}
+.find{text-align:right}
+.soc{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.soc a{width:48px;height:48px;border:1.5px solid #fff;display:grid;place-items:center;transition:.2s}
+.soc a:hover{background:#fff;color:var(--red);transform:translateY(-3px)}
+.soc svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:640px){.foot .wrap{padding:64px 24px 48px;min-height:0}.find{text-align:left}.soc{justify-content:flex-start}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1a1a1a;color:#fff;padding:12px 20px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <p>What's next? Let's create it together.</p>
+      <div class="mail"><a href="mailto:ishita9839@gmail.com">ishita9839@gmail.com</a></div>
+    </div>
+    <div class="find">
+      <p>Find me on</p>
+      <div class="soc">
+        <a href="https://www.linkedin.com/in/ishita18/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+        <a href="https://www.behance.net/ishiita" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</main>
+<main id="vBloom" hidden>
+<style>
+.bl-hero{position:relative;overflow:hidden}
+.hbox{position:relative;max-width:1700px;margin:0 auto;aspect-ratio:1197/811;container-type:inline-size;background:url(assets/bloom/stripes.jpg) center/cover}
+.hbox .cl{position:absolute;top:26.4%;pointer-events:none}
+.hbox .cl.l{left:0;width:69.4%}.hbox .cl.r{left:69.4%;width:30.6%}
+.hi{position:absolute;left:7.43%;top:25.3%;margin:0;z-index:2;font:700 max(24px,3.19cqw)/1.24 'TASA Orbiter','DM Sans',sans-serif;color:var(--red)}
+.hi em{font:400 max(32px,4.44cqw)/1 var(--script);font-style:normal;display:inline-block;transition:transform .4s}
+.hi:hover em{transform:rotate(-6deg) scale(1.08)}
+.pol{position:absolute;inset:0;z-index:3}
+.pol a{position:absolute;display:block;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s;animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.08))}
+.pol a:nth-child(2){animation-delay:-1.5s}.pol a:nth-child(3){animation-delay:-3s}.pol a:nth-child(4){animation-delay:-4.5s}.pol a:nth-child(5){animation-delay:-2.2s}
+.pol a:hover,.pol a:focus-visible{transform:translateY(-14px) scale(1.12) rotate(2deg);z-index:5;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22));animation-play-state:paused}
+.pol img{width:100%;display:block}
+@keyframes bob{50%{translate:0 -6px}}
+@media(max-width:700px){
+  .hbox{aspect-ratio:auto;min-height:540px;padding-top:56px}
+  .hi{position:relative;left:auto;top:auto;padding:0 20px}
+  .hbox .cl{top:auto;bottom:0}.hbox .cl.l{width:100%}.hbox .cl.r{display:none}
+  .pol{position:relative;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 20px 60px;inset:auto}
+  .pol a{position:relative;left:auto!important;top:auto!important;flex:0 0 200px!important;width:200px!important;scroll-snap-align:center}
+}
+</style>
+<section class="bl-hero">
+  <div class="hbox">
+    <img class="cl l" src="assets/bloom/clouds-l.png" alt="">
+    <img class="cl r" src="assets/bloom/clouds-r.png" alt="">
+    <h1 class="hi">Hey,<br>Explore My <em>Digital</em> Bloom ?</h1>
+    <div class="pol">
+      <a href="#bloom-work" style="left:5.9%;top:45.1%;width:18.2%" aria-label="Tannery leather bag post"><img src="assets/bloom/p-tannery.png" alt="Tannery handcrafted leather bag social post"></a>
+      <a href="#bloom-work" style="left:23.37%;top:44.1%;width:16.6%" aria-label="Combo packs post"><img src="assets/bloom/p-combos.png" alt="Combo packs plant care social post"></a>
+      <a href="#bloom-work" style="left:39.7%;top:40.4%;width:18.05%" aria-label="Massive charging post"><img src="assets/bloom/p-massive.png" alt="Massive Charging 'And it starts with every charge' post, clipped to a photo"></a>
+      <a href="#bloom-work" style="left:56.6%;top:44.9%;width:19.4%" aria-label="Outfit banner"><img src="assets/bloom/p-outfit.png" alt="Outfit fashion banner on torn notebook paper"></a>
+      <a href="#bloom-work" style="left:75.3%;top:45.9%;width:24.1%" aria-label="Did you know post"><img src="assets/bloom/p-baby.png" alt="'Did you know?' baby care post in a ribboned frame"></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.bl-work{background:#e7e4db;padding:103px 20px 120px}
+.cards{display:flex;gap:37px;justify-content:center;flex-wrap:wrap}
+.pc3{position:relative;width:288px;height:529px;overflow:hidden;background:#fff;flex:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pc3:hover{transform:translateY(-10px);box-shadow:0 24px 40px rgba(70,60,40,.14)}
+.pc3 .be{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;text-decoration:none;color:#fff;background:rgba(12,12,12,.72);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}
+.pc3 .be b{font:400 30px/1.2 var(--script)}
+.pc3 .be span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0057ff;color:#fff;transform:translateY(10px) scale(.9);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.pc3 .be:hover span{background:#1769ff}
+.pc3 .be svg{width:32px;height:32px;fill:currentColor}
+.pc3:hover .be,.pc3 .be:focus-visible{opacity:1}
+.pc3:hover .be span,.pc3 .be:focus-visible span{transform:none}
+@media(hover:none){.pc3 .be{opacity:1;inset:auto 0 0 0;flex-direction:row;background:linear-gradient(transparent,rgba(12,12,12,.8));padding:40px 16px 14px}.pc3 .be b{font-size:24px}.pc3 .be span{transform:none;width:48px;height:48px}.pc3 .be svg{width:24px;height:24px}}
+.pc3.x{z-index:3;transition:width .55s cubic-bezier(.2,.8,.2,1),margin .55s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.pc3 .ext{position:absolute;left:288px;top:0;width:572px;height:100%;padding:28px 28px 24px 6px;display:flex;flex-direction:column;gap:18px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.pc3 .ext .vid{flex:none;aspect-ratio:16/9;margin-top:auto;background:#e6eee2;overflow:hidden;border-radius:6px;box-shadow:0 10px 24px rgba(40,60,30,.12)}
+.pc3 .ext video{width:100%;height:100%;object-fit:cover;display:block}
+.pc3 .ext .cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;color:#0c0c0c;border-top:1px solid #e2e2dc;padding-top:16px}
+.pc3 .ext .cta b{font:400 32px/1 'Allison',cursive;transition:color .2s}
+.pc3 .ext .cta span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0057ff;color:#fff;transition:transform .25s,background .2s}
+.pc3 .ext .cta svg{width:26px;height:26px;fill:currentColor}
+.pc3.b .ext .cta{border-top-color:rgba(0,0,0,.15)}
+.pc3 .ext .cta:hover b{color:#0057ff}.pc3 .ext .cta:hover span{transform:scale(1.08);background:#1769ff}
+@media(hover:hover) and (min-width:960px){
+  .pc3.x:hover,.pc3.x:focus-within{width:860px}
+  .bl-work{overflow:hidden}
+  .bl-work .cards{transition:transform .55s cubic-bezier(.2,.8,.2,1);flex-wrap:nowrap;justify-content:flex-start;padding-left:max(0px,calc((100% - 938px)/2))}
+  .pc3.x:hover .ext,.pc3.x:focus-within .ext{opacity:1;pointer-events:auto;transition-delay:.2s}
+  .pc3.x .be{display:none}
+  .pc3.x:hover > img{transform:none}
+}
+
+.pc3 img{position:absolute;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc3:hover img{transform:scale(1.05)}
+.pc3 .lb{position:absolute;margin:0;font:20.25px/1.4 'Allison',cursive;color:#000}
+.pc3 h3{position:absolute;margin:0;font:400 22.9px/1.09 'Arsenal SC',serif;color:#000}
+.pc3 p.t{position:absolute;margin:0;font:12px/1.43 'DM Sans',sans-serif;color:#0c0c0c}
+.pc3 .sc{position:absolute;z-index:2;margin:0;font:24.4px/1.4 'Allison',cursive}
+.pc3.b{background:var(--blue)}
+.pc3.b hr{position:absolute;left:18px;top:52px;width:252px;margin:0;border:0;border-top:1px solid #000}
+.pc3.b .st{left:16px;top:295px;width:189px;height:222px;object-fit:cover;object-position:top;box-shadow:0 5px 4.4px -.8px rgba(0,0,0,.25)}
+.pc3.b .hp{left:130.6px;top:244px;width:136px;height:285px;object-fit:cover;object-position:top;box-shadow:0 3px 2.7px -.5px rgba(0,0,0,.25);z-index:1}
+.pc3.b .pair{left:16px;top:244px;width:257px;height:285px;z-index:1}
+.pc3:hover .hp{transform:translate(4px,-10px) rotate(2deg)}
+</style>
+<section class="bl-work" id="bloom-work">
+  <div class="cards">
+    <article class="pc3 x" id="ecomCard">
+      <p class="lb" style="left:14px;top:20px">E - commerce web design</p>
+      <h3 style="left:14px;top:56px;width:248px;font-size:18.3px">Getting my hands dirty, but this time with pixel.</h3>
+      <img src="assets/bloom/card-plants.jpg" alt="Plant store website printed on a curved sheet" style="left:16px;top:176px;width:256px">
+      <p class="t" style="left:14px;top:430px;width:247px">From plants and compost to pots and gardening essentials, I worked on building a digital experience for everything that helps things grow.</p>
+    <div class="ext"><div class="vid"><video id="ecomVid" src="assets/bloom/orgamify.mp4" muted loop playsinline preload="metadata" poster="assets/bloom/orgamify-poster.jpg" aria-label="Plant store e-commerce website walkthrough"></video></div><a class="cta" href="https://www.behance.net/gallery/230623627/Ecommerce-website-uiux-design-casestudy" target="_blank" rel="noopener" aria-label="View the full plant store e-commerce case study on Behance"><b>View full case study</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></span></a></div>
+    <a class="be" data-be="1" href="https://www.behance.net/gallery/230623627/Ecommerce-website-uiux-design-casestudy" target="_blank" rel="noopener" aria-label="View the full plant store e-commerce case study on Behance"><b>Want the full story?</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></span></a>
+    </article>
+    <article class="pc3 b x" id="alamCard">
+      <p class="lb" style="left:17px;top:17px">E - commerce web design</p>
+      <hr>
+      <h3 style="left:18px;top:73px;width:213px;letter-spacing:1.83px">Diving into India's colourful world of crafts.</h3>
+      <p class="t" style="left:17px;top:170px;width:225px;font-size:10px;line-height:19px;color:#000">I explored the beauty of Indian craftsmanship and translated its traditional charm into a digital shopping experience.</p>
+      <p class="sc" style="left:18px;top:225px;color:#fff">with no stress</p>
+      <img class="pair" src="assets/bloom/crafts-pair.png" alt="Alamkara handloom stories page and Indian crafts store homepage designs">
+      
+    <div class="ext"><div class="vid"><video src="assets/bloom/alamkara.mp4" muted loop playsinline preload="metadata" poster="assets/bloom/alamkara-poster.jpg" aria-label="Alamkara Indian crafts e-commerce website walkthrough"></video></div><a class="cta" href="#behance" data-soon="This Behance case study" aria-label="View the full Alamkara case study on Behance"><b>View full case study</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></span></a></div>
+    <a class="be" data-be="2" href="#behance" data-soon="This Behance case study" aria-label="View the full Indian crafts e-commerce case study on Behance"><b>Want the full story?</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></span></a>
+    </article>
+    <article class="pc3 x" id="newsCard">
+      <p class="lb" style="right:14px;top:12px">News website</p>
+      <h3 style="left:37px;top:110px;width:213px;text-align:center;letter-spacing:.46px">Playing with headlines, stories and layouts.</h3>
+      <img src="assets/bloom/card-news.jpg" alt="News website layouts tilted in perspective" style="left:0;top:212px;width:288px">
+      <p class="t" style="left:21px;top:412px;width:240px;font-size:9px;line-height:14px;text-transform:uppercase">I worked on creating a digital space where information meets visual storytelling. The focus was on presenting content in a clear, while experimenting with layouts, typography and content hierarchy.</p>
+      <p class="sc" style="left:21px;top:484px;color:#9a9a9a">perfection</p>
+    <div class="ext"><div class="vid"><video src="assets/bloom/freepress.mp4" muted loop playsinline preload="metadata" poster="assets/bloom/freepress-poster.jpg" aria-label="FreePress Live news website walkthrough"></video></div><a class="cta" href="https://www.behance.net/gallery/230494569/News-Website-UIUX-design" target="_blank" rel="noopener" aria-label="View the full news website case study on Behance"><b>View full case study</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></span></a></div>
+    <a class="be" data-be="3" href="https://www.behance.net/gallery/230494569/News-Website-UIUX-design" target="_blank" rel="noopener" aria-label="View the full news website case study on Behance"><b>Want the full story?</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.2c.9-.4 1.4-1.1 1.4-2.1C9.6 7 8 6 6 6H1v12h5.3c2.2 0 4-1.1 4-3.4 0-1.4-.7-2.6-2.1-3.4zM3.6 8h2c.8 0 1.5.3 1.5 1.2S6.5 10.4 5.7 10.4H3.6zm2.3 8H3.6v-3.4h2.3c1 0 1.7.5 1.7 1.7S6.8 16 5.9 16zM18 9c-2.9 0-4.8 2-4.8 4.7 0 2.8 1.8 4.7 4.8 4.7 2.2 0 3.7-1 4.4-3.2h-2.3c-.2.8-1.2 1.2-2 1.2-1.5 0-2.3-.8-2.3-2.3h6.8C22.7 11 21.2 9 18 9zm-2.2 3.8c.1-1.2.9-2 2.1-2 1.3 0 1.9.8 2 2zM15.5 6.5h5v1.3h-5z"/></svg></span></a>
+    </article>
+  </div>
+</section>
+
+<style>
+.love{background:var(--red);overflow-x:auto}
+.board{position:relative;max-width:1197px;min-width:760px;margin:0 auto;aspect-ratio:1197/842;container-type:inline-size;user-select:none}
+.board h2{position:absolute;left:6.18%;top:11.2%;margin:0;font:700 4.98cqw/1 'TASA Orbiter','DM Sans',sans-serif;color:#fff}
+.board .sub{position:absolute;left:6.8%;top:20.8%;margin:0;font:2.66cqw/1 var(--script);color:#fff}
+.board .grid{position:absolute;pointer-events:none}
+.pc{position:absolute;cursor:grab;touch-action:none;transition:filter .25s}
+.pc:hover{filter:drop-shadow(0 12px 16px rgba(0,0,0,.25))}
+.pc.drag{cursor:grabbing;filter:drop-shadow(0 22px 26px rgba(0,0,0,.35));transition:none}
+.pc img{width:100%;display:block;pointer-events:none}
+.pc .tx{position:absolute;margin:0;font:700 1.68cqw/1.25 'Playfair Display',serif;color:#0b0b0b;text-align:center;pointer-events:none}
+.chg{width:17.13cqw;aspect-ratio:1;background:#fff;border:.8px solid #e50000;border-radius:1.6cqw;transform:rotate(8.63deg);container-type:inline-size;display:flex;flex-direction:column;align-items:center;padding-top:14%;text-align:center}
+.chg b{font:700 5.3cqw/1.33 'Mohave','DM Sans',sans-serif;color:#d0202a;width:80%}
+.chg i{font:600 3.5cqw/1 'Montserrat','DM Sans',sans-serif;font-style:normal;background:#ffd3d3;color:#0d1707;padding:3.5cqw 7.5cqw;border-radius:2.5cqw;margin:2cqw 0;box-shadow:0 .2cqw 1.3cqw rgba(0,0,0,.25)}
+.chg span{font:600 3.7cqw/1.15 'Mali','DM Sans',sans-serif;color:#0d1707;width:53%}
+.chg svg{width:42%;margin-top:6cqw}
+.ltag{width:15.9cqw;aspect-ratio:1;background:#efe4cc;transform:rotate(-5.83deg);clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 86%,0 14%);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(120,90,40,.18)}
+.ltag::before{content:"";position:absolute;left:7%;top:47%;width:5%;aspect-ratio:1;border-radius:50%;background:var(--red)}
+.ltag p{margin:0 10% 0 16%;font:700 1.17cqw/1.64 'Playfair Display',serif;color:#0b0b0b;text-align:center}
+.hint{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1197px;min-width:0;margin:0 auto;padding:0 max(5%,20px) 32px;color:#fff;font-size:15px}
+.hint button{border:1.5px solid #fff;background:none;color:#fff;font:500 14px 'DM Sans',sans-serif;height:44px;padding:0 16px;cursor:pointer;transition:.2s}
+.hint button:hover{background:#fff;color:var(--red)}
+
+/* ---- small-screen refinements (desktop untouched) ---- */
+@media(hover:none){.pc3{height:593px}.pc3 .be{height:64px;padding:0 16px!important;background:#1a1a1a!important;backdrop-filter:none;justify-content:space-between}.pc3 .be b{font-size:22px!important}}
+@media(max-width:760px){
+  .love{overflow-x:hidden}
+  .board{min-width:0}
+  .board h2{top:3.5%;font-size:max(22px,4.98cqw)}
+  .board .sub{top:13%;font-size:max(15px,2.66cqw)}
+  .hint{padding-top:8px}
+  #vHub table{min-width:0!important;font-size:14px!important}
+  #vHub th{letter-spacing:.06em}
+}
+@media(min-width:641px) and (max-width:1100px){.exp::before{width:70px;left:-40px}.rows{padding-left:64px}}
+</style>
+<section class="love">
+  <div class="board" id="board">
+    <h2>This Is What I Love Doing</h2>
+    <p class="sub">to fuel myself</p>
+    <img class="grid" src="assets/bloom/grid.png" alt="" style="left:4.762%;top:29.454%;width:85.380%">
+    <div class="pc" style="left:14.787%;top:24.941%;width:22.807%"><img src="assets/bloom/note-pin.png" alt=""><p class="tx" style="left:18%;top:31%;width:60%;transform:rotate(-14deg)">Fueled by Tea<br>&amp;<br>Tiny Details</p></div>
+    <div class="pc" style="left:43.024%;top:39.905%;width:7.937%"><img src="assets/bloom/tea.png" alt="Cup of tea sticker"></div>
+    <div class="pc" style="left:12.865%;top:45.487%;width:4.762%"><img src="assets/bloom/emoji.png" alt="Smiling emoji sticker with hearts"></div>
+    <div class="pc" style="left:53.551%;top:25.653%;width:19.382%"><img src="assets/bloom/p-outfit.png" alt="Outfit banner design"></div>
+    <div class="pc" style="left:73.434%;top:24.941%;width:23.893%"><img src="assets/bloom/note-flowers.png" alt=""><p class="tx" style="left:16%;top:42%;width:58%;font-size:1.06cqw;transform:rotate(-6.93deg)">Spacing Matters. A Lot.</p></div>
+    <div class="pc" style="left:82.540%;top:49.050%;width:8.271%"><img src="assets/bloom/bee.png" alt="Cute bee sticker"></div>
+    <div class="pc" style="left:45.698%;top:52.969%;width:24.311%"><img src="assets/bloom/strip.png" alt="Illustrated Indian crafts collage"></div>
+    <div class="pc" style="left:13.283%;top:58.551%;width:17.460%"><img src="assets/bloom/autolayout.png" alt="Note: Auto Layout Saved My Life"></div>
+    <div class="pc" style="left:26.065%;top:58.551%;width:19.549%"><img src="assets/bloom/charge.png" alt="Card: Are you just charging a battery? No, you are choosing energy over fuel"></div>
+    <div class="pc" style="left:2.840%;top:73.040%;width:11.947%"><img src="assets/bloom/sunflowers.png" alt="Sunflower bouquet sticker"></div>
+    </div>
+  <div class="hint"><span>Drag the notes around the board.</span><button id="tidy">Put everything back</button></div>
+</section>
+
+<style>
+.bl-end{background:#e7e4db}
+.bl-end .wrap{max-width:1197px;padding:96px max(5%,20px) 80px;text-align:right}
+.bl-end p{margin:0;font:clamp(24px,2.7vw,32px)/1.4 var(--script);color:var(--red)}
+.bl-end a{font:clamp(20px,2vw,26px)/1.4 var(--script);color:var(--red);text-decoration:none;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.bl-end a:hover{border-color:var(--red)}
+</style>
+<section class="bl-end">
+  <div class="wrap"><p>What's next? Let's create it together.</p><a href="mailto:ishita9839@gmail.com">ishita9839@gmail.com</a></div>
+</section>
+</main>
+<main id="vCase" hidden>
+<style>
+#vCase .cs-pg{font-family:'DM Sans',Inter,sans-serif;background:#fff;color:#1F1F1F;line-height:1.7;font-size:16px}
+#vCase .cs-wrap{max-width:1340px;margin:0 auto;padding:48px 40px;box-sizing:border-box;display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start}
+#vCase .cs-side{flex:0 0 320px;position:sticky;top:24px}
+#vCase .cs-main{flex:1 1 560px;min-width:0}
+#vCase .cs-chip{display:inline-block;background:#EEF1F8;color:#3B4660;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;margin:0 8px 8px 0}
+#vCase .cs-box{border:1px solid #E3E3E0;border-radius:24px;padding:24px 28px;margin-top:24px}
+#vCase .cs-lb{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#3A3A38;margin:20px 0 8px}
+#vCase .cs-lb:first-child{margin-top:0}
+#vCase .cs-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E3E3E0;font-size:15px;color:#4A4A45}
+#vCase .cs-row:last-child{border:0}
+#vCase .cs-row b{font-weight:600;color:#1F1F1F}
+#vCase .cs-kk{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4A4A45;margin:0 0 8px}
+#vCase h1{font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 40px;font-weight:700}
+#vCase h2{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 20px;font-weight:700}
+#vCase h3{font-size:20px;margin:0 0 8px;font-weight:600}
+#vCase h1,#vCase h2,#vCase h3,#vCase .cs-q,#vCase .cs-stat{font-family:Sora,'DM Sans',sans-serif}
+#vCase .cs-sec{padding-top:72px}
+#vCase p{margin:0 0 16px;color:#55554F;max-width:780px}
+#vCase p b{color:#1F1F1F;font-weight:600}
+#vCase ul{margin:0 0 16px;padding-left:20px;color:#55554F}
+#vCase li{margin-bottom:6px}
+#vCase .cs-card{background:#F5F5F3;border-radius:28px;padding:32px;margin:24px 0}
+#vCase .cs-card .cs-t{font-size:15px;font-weight:600;margin-bottom:12px}
+#vCase .cs-q{font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.015em;color:#1F1F1F;margin:0;max-width:none}
+#vCase .cs-g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0}
+#vCase .cs-g .cs-card{margin:0}
+#vCase .cs-dot{width:48px;height:48px;border-radius:50%;background:#E4E6FA;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3B4660;margin-bottom:20px}
+#vCase .cs-ph{border:1.5px dashed #8A8A82;border-radius:28px;background:#F5F5F3;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;color:#4A4A45;font-size:14px;margin:24px 0}
+#vCase .cs-ph.cs-hero{min-height:520px}
+#vCase .cs-ph.cs-p{min-height:460px;margin:0}
+#vCase .cs-ph span{max-width:380px}
+#vCase .cs-ph b{display:block;color:#1F1F1F;font-size:15px;margin-bottom:4px}
+#vCase .cs-stat{font-size:40px;font-weight:700;letter-spacing:-.02em;color:#1F1F1F;line-height:1.1}
+#vCase .cs-sub{font-size:14px;color:#4A4A45;margin:0}
+#vCase .cs-im{width:100%;height:auto;display:block;border-radius:28px;margin:24px 0}
+#vCase{background:#fff}
+#vCase .cs-pg{font-family:'DM Sans',Inter,sans-serif}
+#vCase .cs-back{display:inline-flex;align-items:center;gap:8px;font:500 15px 'DM Sans',sans-serif;color:var(--red);text-decoration:none;padding:10px 16px;border:1.5px solid var(--red);transition:.2s;margin:24px 0 0 max(80px,calc((100% - 1340px)/2 + 80px))}
+#vCase .cs-back:hover{background:var(--red);color:#fff}
+#vCase .cs-im{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#vCase .cs-g .cs-card{transition:transform .3s,box-shadow .3s}
+#vCase .cs-g .cs-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+#vCase .cs-next{background:var(--red);color:#fff;text-align:center;padding:64px 20px}
+#vCase .cs-next p{margin:0 0 20px;font:clamp(24px,2.6vw,32px)/1.3 var(--script);color:#fff;max-width:none}
+#vCase .cs-next a{display:inline-block;background:#fff;color:var(--red);font:500 15px 'DM Sans',sans-serif;padding:14px 24px;text-decoration:none;transition:transform .2s}
+#vCase .cs-next a:hover{transform:translateY(-2px)}
+@media(max-width:760px){#vCase .cs-side{position:static;flex-basis:100%}#vCase .cs-wrap{padding:32px 20px}#vCase .cs-back{margin-left:20px}}
+
+</style>
+<a class="cs-back" href="#work">&larr; Back to work</a>
+<div class="cs-pg"><div class="cs-wrap"><div class="cs-wrap">
+
+<aside class="cs-side">
+<div><span class="cs-chip">EV Charging</span><span class="cs-chip">Mobile App</span><span class="cs-chip">Product Design</span><span class="cs-chip">UX Research</span></div>
+<div class="cs-box">
+<div class="cs-lb">Duration</div><div class="cs-row"><span>4 weeks</span></div>
+<div class="cs-lb">Status</div><div class="cs-row"><span>Shipped</span></div>
+<div class="cs-lb">Role</div><div class="cs-row"><span>Product Designer, end-to-end</span></div>
+<div class="cs-lb">Platform</div><div class="cs-row"><span>Android &amp; iOS</span></div>
+<div class="cs-lb">Impact</div>
+<div class="cs-row"><span>Downloads</span><b>10K</b></div>
+<div class="cs-row"><span>Engagement</span><b>34.17%</b></div>
+
+<div class="cs-lb">Tools</div><div class="cs-row"><span>Figma, FigJam</span></div>
+</div>
+</aside>
+
+<div class="cs-main">
+<img class="cs-im" src="assets/mc/hero.webp" loading="lazy" alt="Massive Charging app screens: station map and charger list" style="margin-top:0">
+<p class="cs-kk" style="margin-top:40px">EV charging · Mobile app · Redesign</p>
+<h1 style="font-size: 40px">Redesigning Massive Charging to make EV charging simpler, from finding a station to completing a session</h1>
+
+<p class="cs-kk">Overview</p>
+<p>Massive Charging is an EV charging platform that helps electric vehicle users find charging stations and manage their charging experience through a mobile application.</p>
+<p><b>I redesigned the existing app to make it easier to navigate, more intuitive to use, and visually consistent across its features.</b></p>
+<p>While working on it, I also visited a charging station and used the app myself to charge a vehicle, which showed me how the digital experience connects with the physical charging process.</p>
+<p><b>My contribution:</b> understanding the existing app, exploring competitor experiences, identifying usability issues, mapping user flows, redesigning the interface, creating reusable components, prototyping, and collaborating with developers during implementation.</p>
+
+<div class="cs-sec"><h2>Why it mattered</h2>
+<div class="cs-card"><p class="cs-q">A charging app should make charging easier, not add another layer of complexity.</p></div>
+<div class="cs-g">
+<div class="cs-card"><div class="cs-dot">1</div><h3 class="cs-q" style="font-size:30px">Challenge</h3><p class="cs-sub" style="margin-top:12px">Many features, but some were hard to discover, navigation needed work, and the home screen didn't guide users to their primary task.</p></div>
+<div class="cs-card"><div class="cs-dot">2</div><h3 class="cs-q" style="font-size:30px">Breakthrough</h3><p class="cs-sub" style="margin-top:12px">Using the app at a real charging station showed what users need to know at each step, without guessing or searching.</p></div>
+<div class="cs-card"><div class="cs-dot">3</div><h3 class="cs-q" style="font-size:30px">Outcome</h3><p class="cs-sub" style="margin-top:12px">A more focused, organized and consistent app, with charging at the center.</p></div>
+</div>
+<img class="cs-im" src="assets/mc/old.webp" loading="lazy" alt="The old Massive Charging screens: vehicle selection, map, station details and subscription plans">
+</div>
+
+<div class="cs-sec"><p class="cs-kk">Problem</p><h2>The Challenge</h2>
+<p>The app offered finding stations, managing charging sessions, passes, coupons, route planning and other services. <b>The challenge wasn't adding more features. It was making the existing features easier to use.</b></p>
+<div class="cs-card"><div class="cs-t">Design question</div><p class="cs-q">How might we make the charging experience more straightforward while keeping all the app's functionalities accessible?</p></div>
+<p>I didn't want the home screen to become a collection of cards where everything demanded equal attention. I prioritized the core charging journey and organized secondary features in a way that felt more natural.</p>
+</div>
+
+<div class="cs-sec"><p class="cs-kk">Field research</p><h2>Experiencing the Product Firsthand</h2>
+<p>Before finalizing my approach, I visited a charging station and used the app myself to charge a vehicle. <b>When someone is standing at a charging station, they shouldn't have to guess what to do next or search through the app to find the right action.</b></p>
+<img class="cs-im" src="assets/mc/visit.webp" loading="lazy" alt="Photos from my charging station visit: the charger, the screen, plugging in, and the app in use">
+<div class="cs-card"><div class="cs-t">What this made me ask</div>
+<ul style="margin:0"><li>How quickly can a user understand what to do after reaching the station?</li><li>Is the charging process clear without needing assistance?</li><li>Are the right details available when the user needs them?</li><li>Does the app provide a sense of confidence during the session?</li><li>How can the experience stay simple for a first-time user?</li></ul></div>
+</div>
+
+<div class="cs-sec"><p class="cs-kk">Research</p><h2>Understanding the Existing App</h2>
+<p>I explored the navigation, screen hierarchy, charging flow and the way additional features were presented, and focused on how easily users could complete tasks rather than only on visual differences.</p>
+<div class="cs-g">
+<div class="cs-card"><h3>Navigation</h3><p class="cs-sub">Move between sections and locate important features more easily.</p></div>
+<div class="cs-card"><h3>Feature visibility</h3><p class="cs-sub">Surface important functionality without overcrowding.</p></div>
+<div class="cs-card"><h3>Charging experience</h3><p class="cs-sub">Make the core charging journey easier to follow.</p></div>
+<div class="cs-card"><h3>Visual hierarchy</h3><p class="cs-sub">Separate primary from secondary content.</p></div>
+</div></div>
+
+<div class="cs-sec"><p class="cs-kk">Benchmarking</p><h2>Competitor Analysis</h2>
+<p>I reviewed other EV charging apps for station discovery and map experience, charger details and availability, starting and monitoring sessions, route planning and charging stops, feature organization, and home screen hierarchy. <b>Instead of following another product's design, I used these observations to rethink the Massive Charging experience.</b></p>
+<img class="cs-im" src="assets/mc/competitors.webp" loading="lazy" alt="Five competitor EV charging apps compared"></div>
+
+<div class="cs-sec"><p class="cs-kk">Strategy</p><h2>My Design Approach</h2>
+<div class="cs-g">
+<div class="cs-card"><div class="cs-dot">1</div><h3>Keep charging at the center</h3><p class="cs-sub">Primary charging actions are easy to find and don't get lost among other features.</p></div>
+<div class="cs-card"><div class="cs-dot">2</div><h3>Make navigation simpler</h3><p class="cs-sub">Features organized logically so the app is easier to explore.</p></div>
+<div class="cs-card"><div class="cs-dot">3</div><h3>Create a consistent experience</h3><p class="cs-sub">One visual language so the app feels like one connected product.</p></div>
+</div></div>
+
+<div class="cs-sec"><p class="cs-kk">User flow</p><h2>Mapping the Charging Journey</h2>
+<p>Before individual screens, I looked at charging as a complete journey.</p>
+<div class="cs-g">
+<div class="cs-card"><h3>1 · Open the app</h3><p class="cs-sub">Understand available actions and locate charging.</p></div>
+<div class="cs-card"><h3>2 · Find a station</h3><p class="cs-sub">Discover nearby locations and explore options.</p></div>
+<div class="cs-card"><h3>3 · Select a station</h3><p class="cs-sub">Review station and charger information.</p></div>
+<div class="cs-card"><h3>4 · Initiate charging</h3><p class="cs-sub">Follow the steps to begin a session.</p></div>
+<div class="cs-card"><h3>5 · Monitor the session</h3><p class="cs-sub">Understand status and session details.</p></div>
+<div class="cs-card"><h3>6 · Complete the session</h3><p class="cs-sub">Finish and access session information.</p></div>
+</div>
+<img class="cs-im" src="assets/mc/journey.webp" loading="lazy" alt="Charging journey screens: home, station, method, charging details"></div>
+
+<div class="cs-sec"><p class="cs-kk">Design process</p><h2>01 · Redesigning the Home Screen</h2>
+<div class="cs-card"><p class="cs-q">The first screen should answer one simple question: Where can I charge?</p></div>
+<p>I reworked the layout to make charging actions more prominent, organized other features so they compete less with the primary task, and made information easier to scan.</p>
+<img class="cs-im" src="assets/mc/home-new-old.webp" loading="lazy" alt="New home and station screens beside the old screens">
+<ul><li>Prioritized the main charging action</li><li>Improved placement of key features</li><li>Created a clearer visual hierarchy</li><li>Organized content into more structured sections</li><li>Reduced unnecessary visual competition</li></ul>
+<div class="cs-card"><div class="cs-t">Design decision</div><p class="cs-q">I wanted users to open the app and immediately understand where to go to start charging. Other features stay available, but don't distract from the primary task.</p></div>
+</div>
+
+<div class="cs-sec"><h2>02 · Station Discovery</h2>
+<p>Finding a station is one of the first things a user needs to do. I made discovery more accessible and improved how station information is presented so users aren't overwhelmed.</p>
+<img class="cs-im" src="assets/mc/discovery.webp" loading="lazy" alt="Station discovery: map, station details, charging method, charging details">
+<ul><li>Improved the hierarchy of station information</li><li>Made discovery easier to access</li><li>Organized charger details for readability</li><li>Made selection more intuitive</li></ul></div>
+
+<div class="cs-sec"><h2>03 · Charging Session</h2>
+<p>After experiencing the journey myself, I understood how important it is for users to know what to do at every stage. I kept charging screens clear and the information relevant to the current step, especially for first-time users.</p>
+<img class="cs-im" src="assets/mc/session.webp" loading="lazy" alt="Charging session: start, active session, completion, receipt"></div>
+
+<div class="cs-sec"><h2>04 · Route Planning</h2>
+<p>EV route planning, unlike regular navigation, requires users to consider charging stops along the way. In competitor apps, inconsistent station information and unclear charging details could hurt the experience. <b>I focused on clear route visualization, easy identification of charging stops, better presentation of station information, and a more understandable planning experience.</b></p>
+<img class="cs-im" src="assets/mc/route.webp" loading="lazy" alt="Trip planner screens: inputs, options, charging insights, route view"></div>
+
+<div class="cs-sec"><div class="cs-g">
+<div><h3>05 · Charging Passes</h3><p class="cs-sub">Clearer pass options, consistent with the rest of the app.</p><img class="cs-im" src="assets/mc/pass.webp" loading="lazy" alt="Night Pass card: 3 days, price and power partners" style="margin:16px 0 0;background:#F5F5F3;padding:20px;box-sizing:border-box"></div>
+<div><h3>06 · Coupons &amp; Offers</h3><p class="cs-sub">Accessible, but never competing with the charging journey.</p><img class="cs-im" src="assets/mc/coupon.webp" loading="lazy" alt="Coupon card: wallet recharge, apply, valid stations" style="margin:16px 0 0;background:#F5F5F3;padding:20px;box-sizing:border-box"></div>
+<div><h3>07 · Challan Management</h3><p class="cs-sub">Easy to locate and understand, consistent with the design language.</p><img class="cs-im" src="assets/mc/challan.webp" loading="lazy" alt="Challan history: total, pending and fine due" style="margin:16px 0 0"></div>
+<div style="grid-column:1/-1"><h3>08 · Shop</h3><p class="cs-sub">A structured browsing experience with better product visibility.</p><img class="cs-im" src="assets/mc/shop.webp" loading="lazy" alt="Shop: delivery location, store, product, cart, survey, confirmation, orders"></div>
+</div></div>
+
+<div class="cs-sec"><p class="cs-kk">System</p><h2>Building a Consistent Visual Language</h2>
+<p>I refined typography, colors, components, spacing and visual hierarchy so the app feels cohesive across all its functionalities.</p>
+<div class="cs-g">
+<div class="cs-card"><h3>Typography</h3><p class="cs-sub">Font family, hierarchy, readability</p></div>
+<div class="cs-card"><h3>Colors</h3><p class="cs-sub">Brand colors and functional states</p></div>
+<div class="cs-card"><h3>Components</h3><p class="cs-sub">Buttons, cards, inputs, navigation</p></div>
+<div class="cs-card"><h3>Iconography</h3><p class="cs-sub">Consistent icons and visual language</p></div>
+</div>
+<img class="cs-im" src="assets/mc/system.webp" loading="lazy" alt="Design system: inputs, colors and typography"></div>
+
+<div class="cs-sec"><p class="cs-kk">Process</p><h2>Iterations &amp; Feedback</h2>
+<p>The design didn't come together in a single iteration. I revisited layouts, adjusted hierarchy and refined components based on feedback and team discussions.</p>
+</div>
+
+<div class="cs-sec"><p class="cs-kk">Delivery</p><h2>Developer Handoff &amp; QA</h2>
+<p>I shared specifications, clarified interactions, reviewed implementation and checked the UI against the designs for spacing, typography, component consistency and alignment. When something didn't match, I discussed it with the team and helped resolve it.</p>
+</div>
+
+<div class="cs-sec"><p class="cs-kk">Impact</p><h2>The Outcome</h2>
+<p>The redesign made the app more intuitive, organized and consistent: better navigation and discoverability, more attention on the core charging experience, a clearer hierarchy, a consistent design system and a more organized presentation of additional features.</p>
+<div class="cs-card" style="display:flex;gap:56px;flex-wrap:wrap"><div><div class="cs-stat">10K</div><p class="cs-sub">Downloads</p></div><div><div class="cs-stat">34.17%</div><p class="cs-sub">Engagement</p></div></div>
+</div>
+
+<div class="cs-sec"><p class="cs-kk">Reflection</p><h2>Challenges I Faced</h2>
+<p>The biggest challenge was balancing the app's functionalities while keeping charging simple: giving every feature equal importance could overwhelm the interface. Route planning was also hard, because EV users need reliable, clear charging information. It sharpened my thinking on prioritization and information hierarchy.</p>
+<h2 style="margin-top:56px">What I Learned</h2>
+<p>Designing a product is very different from designing individual screens. Experiencing the charging process helped me understand the user's situation, the physical environment, and the small details that make an experience easier or more frustrating. I also learned to balance business requirements with user needs.</p>
+<div class="cs-card"><p class="cs-q">Good design isn't always about adding something new. Sometimes it's about removing unnecessary complexity.</p></div>
+<h2 style="margin-top:56px">What's Next?</h2>
+<p>I would validate the redesign with real EV users through usability testing of the core charging journey, observe first-time users, and explore how station information, availability and route planning could become more reliable on longer journeys.</p>
+<div class="cs-card"><div class="cs-t">Designing beyond the screen</div><p class="cs-q">The best product experiences connect what users see on their screens with what they experience in the real world.</p></div></div>
+</div>
+</div></div>
+<section class="cs-next"><p>What's next? Let's create it together.</p><a href="#work">See more of my work</a></section>
+</main>
+<main id="vHub" hidden>
+<style>
+#vHub .hb-hb-root{margin:0;background:#fff;color:#1F1F1F;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.7}
+#vHub .hb-layout{max-width:1340px;margin:0 auto;padding:48px 40px 60px;display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start}
+#vHub aside{flex:0 0 320px;position:sticky;top:96px}
+#vHub .hb-main{flex:1 1 560px;min-width:0}
+#vHub .hb-tags span{display:inline-block;background:#EEF1F8;color:#3B4660;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;margin:0 8px 8px 0}
+#vHub .hb-side{border:1px solid #E3E3E0;border-radius:24px;padding:24px 28px;margin-top:24px}
+#vHub .hb-side h6{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#3A3A38;margin:20px 0 8px}
+#vHub .hb-side h6:first-child{margin-top:0}
+#vHub .hb-side p{margin:0 0 6px;font-size:15px;color:#4A4A45;max-width:none}
+#vHub .hb-side a{display:block;font-size:15px;color:#4A4A45;text-decoration:none;padding:4px 0}
+#vHub .hb-side a:hover{color:#1F1F1F}
+#vHub .hb-add{font-style:italic;opacity:.7}
+#vHub .hb-back{display:inline-block;font-size:14px;color:#55554F;text-decoration:none;margin-bottom:18px}
+#vHub .hb-back:hover{color:#1F1F1F}
+#vHub .hb-eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4A4A45;margin:0 0 8px}
+#vHub h1{font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 16px;font-weight:700}
+#vHub h2{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 20px;font-weight:700}
+#vHub h2.hb-big{font-size:clamp(32px,4.4vw,46px)}
+#vHub h3{font-size:20px;margin:0 0 8px;font-weight:600}
+#vHub .hb-subtitle{font-size:20px;color:#55554F;margin:0 0 6px}
+#vHub section{padding-top:72px}
+#vHub p{margin:0 0 16px;color:#55554F;max-width:780px}
+#vHub p.hb-strong,#vHub p b{color:#1F1F1F;font-weight:600}
+#vHub ul,#vHub ol{margin:0 0 16px;padding-left:20px;color:#55554F}
+#vHub li{margin-bottom:6px}
+#vHub li b{color:#1F1F1F;font-weight:600}
+#vHub .hb-card{background:#F5F5F3;border-radius:28px;padding:32px;margin:24px 0}
+#vHub .hb-card h3{font-size:15px;margin-bottom:12px}
+#vHub .hb-serif{font-family:'Instrument Serif',serif;font-size:30px;line-height:1.25;color:#1F1F1F;margin:0}
+#vHub .hb-cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0}
+#vHub .hb-cols .hb-card{margin:0}
+#vHub .hb-cols .hb-card .hb-serif{margin-bottom:12px}
+#vHub .hb-cols .hb-card p{font-size:14px;color:#4A4A45;margin:0}
+#vHub .hb-dot{width:48px;height:48px;border-radius:50%;background:#E4E6FA;display:flex;align-items:center;justify-content:center;font-weight:700;color:#3B4660;margin-bottom:20px}
+#vHub .hb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;background:#F5F5F3;border-radius:28px;padding:32px;margin:24px 0}
+#vHub .hb-stats small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4A4A45;margin-bottom:6px}
+#vHub .hb-stats b{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25;display:block}
+#vHub .hb-shot{border:1.5px dashed #8A8A82;border-radius:28px;background:#F5F5F3;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#4A4A45;font-size:14px;margin:24px 0}
+#vHub .hb-im{width:100%;height:auto;display:block;border-radius:28px;margin:24px 0}
+#vHub .hb-shot.hb-hero{min-height:520px}
+#vHub .hb-ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#vHub .hb-ba .hb-shot{min-height:460px;margin:12px 0 0}
+#vHub .hb-tablewrap{overflow-x:auto}
+#vHub table{width:100%;min-width:460px;border-collapse:collapse;font-size:15px}
+#vHub th{text-align:left;font-weight:600;color:#1F1F1F;padding:12px 4px;border-bottom:1px solid #E3E3E0;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#vHub td{padding:14px 4px;border-bottom:1px solid #E3E3E0;color:#55554F}
+#vHub td:first-child{color:#1F1F1F;font-weight:600;width:34%}
+#vHub .hb-note{font-size:14px;font-style:italic}
+@media(max-width:900px){#vHub aside{position:static;flex:1 1 100%}}
+
+@media(max-width:600px){#vHub .hb-ba,#vHub .hb-stats{grid-template-columns:1fr}
+#vHub .hb-card{padding:24px}
+#vHub .hb-serif{font-size:26px}}
+
+#vHub .hb-root{padding-bottom:0}
+#vHub .hb-back{color:var(--red);font-weight:500}
+#vHub .hb-im{transition:transform .5s}
+#vHub .hb-cols .hb-card{transition:transform .3s,box-shadow .3s}
+#vHub .hb-cols .hb-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+#vHub .hb-side a{transition:color .2s,padding .2s}#vHub .hb-side a:hover{color:var(--red);padding-left:6px}
+
+</style>
+<div class="hb-root"><div class="hb-layout">
+<aside>
+<div class="hb-tags"><span>Product Design</span><span>UX Revamp</span><span>Mobile Application</span><span>EV Ecosystem</span></div>
+<div class="hb-side">
+<h6>My role</h6><p>Product Designer · UX &amp; UI</p>
+<h6>Platform</h6><p>Mobile Application</p>
+<h6>Focus</h6><p>Usability · Workflow Simplification · Visual Hierarchy</p>
+<h6>Duration</h6><p>1.5 months</p>
+<h6>Team</h6><p>1 Product Designer (Me)</p><p>1 Product Manager</p><p>1 Developer</p>
+<h6>Tools</h6><p>Figma, Claude, Gemini</p>
+<h6>Contents</h6>
+<a href="#hub-s1">01 The Hook</a><a href="#hub-s2">02 Project Overview</a><a href="#hub-s3">03 The Challenge</a><a href="#hub-s4">04 The Existing Experience</a><a href="#hub-s5">05 Design Approach</a><a href="#hub-s6">06 Design Decisions</a><a href="#hub-s7">07 Before &amp; After</a><a href="#hub-s8">08 Final Experience</a><a href="#hub-s9">09 Impact</a><a href="#hub-s10">10 What I Learned</a><a href="#hub-s11">11 Closing</a>
+</div>
+</aside>
+
+<div class="hb-main">
+<a class="hb-back" href="#work">← Back to all work</a>
+<img loading="lazy" class="hb-im" style="margin-top:0" src="assets/hub/img1.webp" width="1800" height="1157" alt="Redesigned Hub Partner App screens: home, pass collection and available chargers">
+<p class="hb-eyebrow" style="margin-top:34px">Case study</p>
+<h1>Hub Partner App</h1>
+<p class="hb-subtitle">Simplifying operational workflows through thoughtful UX</p>
+<p>Product Design · UX Revamp · Mobile Application · EV Ecosystem</p>
+
+<section id="hub-s1">
+<p class="hb-eyebrow">01 · The Hook</p>
+<h2 class="hb-big">How can we make everyday operational tasks easier when users have so much to manage?</h2>
+<p>A product experience should help users complete their tasks with clarity, confidence, and minimum effort, not make them navigate through unnecessary complexity.</p>
+</section>
+
+<section id="hub-s2">
+<p class="hb-eyebrow">02 · Project Overview</p>
+<p>The Hub Partner App is designed to support hub partners in managing their day-to-day operations within the EV charging ecosystem.</p>
+<p>While the app serves as an important operational tool, the existing experience had opportunities for improvement in terms of clarity, navigation, visual hierarchy, and usability.</p>
+<p class="hb-strong">My goal was to revamp the experience by creating a more intuitive interface that makes essential information easier to understand and operational tasks easier to complete.</p>
+<div class="hb-stats">
+<div><small>My role</small><b>Product Designer · UX &amp; UI</b></div>
+<div><small>Platform</small><b>Mobile Application</b></div>
+<div><small>Focus</small><b>Usability · Workflow Simplification · Visual Hierarchy</b></div>
+</div>
+</section>
+
+<section id="hub-s3">
+<p class="hb-eyebrow">03 · Problem</p>
+<h2>The Challenge</h2>
+<p>Operational apps are different from consumer apps. Users aren’t necessarily exploring features. They are trying to complete specific tasks efficiently, often while managing multiple responsibilities.</p>
+<p>The existing experience needed a more structured and user-friendly approach to help hub partners:</p>
+<ul>
+<li>Find the right feature without unnecessary navigation.</li>
+<li>Understand information at a glance.</li>
+<li>Complete workflows with fewer points of confusion.</li>
+<li>Identify important actions and statuses more easily.</li>
+<li>Navigate the application with greater consistency.</li>
+</ul>
+<div class="hb-card"><div class="hb-serif">The challenge wasn’t simply to modernize the interface. It was to make the app feel more intuitive for everyday use.</div></div>
+</section>
+
+<section id="hub-s4">
+<p class="hb-eyebrow">04 · Audit</p>
+<h2>Understanding the Existing Experience</h2>
+<p>Before jumping into visual design, I focused on understanding how the existing app was structured and how a hub partner would interact with it.</p>
+<p>I reviewed the screens, navigation patterns, information hierarchy, and task flows to identify areas where the experience could be clearer and more efficient.</p>
+<h3 style="margin-top:30px">What I observed</h3>
+<div class="hb-cols">
+<div class="hb-card"><div class="hb-dot">1</div><div class="hb-serif">Information overload</div><p>Some screens needed better prioritization of information so users could quickly identify what mattered most.</p></div>
+<div class="hb-card"><div class="hb-dot">2</div><div class="hb-serif">Navigation friction</div><p>The navigation experience had opportunities to become more predictable and easier to understand.</p></div>
+<div class="hb-card"><div class="hb-dot">3</div><div class="hb-serif">Lack of visual hierarchy</div><p>Important actions, information, and supporting content needed clearer visual distinction.</p></div>
+<div class="hb-card"><div class="hb-dot">4</div><div class="hb-serif">Interaction clarity</div><p>The interface could better communicate what actions were available and what users should do next.</p></div>
+</div>
+<img loading="lazy" class="hb-im" src="assets/hub/img2.webp" width="1688" height="1825" alt="The existing Hub Partner home screen with a long list of equally weighted action buttons" style="max-width:520px" loading="lazy">
+</section>
+
+<section id="hub-s5">
+<p class="hb-eyebrow">05 · Approach</p>
+<h2>My Design Approach</h2>
+<p>Rather than changing everything just for the sake of a new look, I approached the redesign with one guiding principle:</p>
+<div class="hb-card"><div class="hb-serif">Make the interface work around the user’s task, not the other way around.</div></div>
+<p>I focused on four key areas:</p>
+<div class="hb-tablewrap"><table>
+<tr><th>Focus area</th><th>Design approach</th></tr>
+<tr><td>Simplification</td><td>Reduce unnecessary complexity and make screens easier to scan</td></tr>
+<tr><td>Hierarchy</td><td>Prioritize important information and actions</td></tr>
+<tr><td>Consistency</td><td>Establish predictable patterns across screens</td></tr>
+<tr><td>Usability</td><td>Make navigation and interactions more intuitive</td></tr>
+</table></div>
+</section>
+
+<section id="hub-s6">
+<p class="hb-eyebrow">06 · Design decisions</p>
+<h2>Design Decisions</h2>
+<div class="hb-card"><h3>01 — Making information easier to scan</h3><p>I restructured the UI to improve readability and give important information more prominence. Instead of presenting everything with equal visual weight, I used spacing, grouping, typography, and component hierarchy to help users understand the screen faster.</p></div>
+<img loading="lazy" class="hb-im" src="assets/hub/img3.webp" width="1800" height="819" alt="Old chargers screen beside the new chargers screen with grouped status counts" loading="lazy">
+<div class="hb-card"><h3>02 — Simplifying navigation</h3><p>I revisited how features and actions were presented, making the navigation experience more structured and intuitive. My aim was to reduce the effort required for users to locate the functionality they needed.</p></div>
+<img loading="lazy" class="hb-im" src="assets/hub/img4.webp" width="1800" height="848" alt="Old navigation with a long button list beside the new quick-action grid and bottom tabs" loading="lazy">
+<div class="hb-card"><h3>03 — Designing with purpose</h3><p>I refined the visual interface to create a more cohesive design language. Buttons, cards, typography, icons, spacing, and colors were used more consistently to make the app easier to learn and use.</p></div>
+<img loading="lazy" class="hb-im" src="assets/hub/img5.webp" width="1800" height="839" alt="Old card designs beside the refined visual cards" loading="lazy">
+<div class="hb-card"><h3>04 — Improving interaction clarity</h3><p>I paid attention to how actions were presented and how the interface communicated actionable elements. The goal was to help users understand what they could do, where they could do it, and what deserved their attention.</p></div>
+<img loading="lazy" class="hb-im" src="assets/hub/img6.webp" width="1800" height="839" alt="Workflow from the home screen through chargers, device details and charging to sessions" loading="lazy">
+</section>
+
+<section id="hub-s7">
+<p class="hb-eyebrow">07 · Before &amp; after</p>
+<h2>From Existing UI to a More Intuitive Experience</h2>
+<p>Instead of displaying only the final screens, here is how each design decision improved the experience.</p>
+<div class="hb-ba">
+<div><h3>Before</h3><p style="margin:0">Original experience</p><img loading="lazy" class="hb-im" style="margin:12px 0 0" src="assets/hub/img7.webp" width="1688" height="1825" alt="Existing home screen" loading="lazy"></div>
+<div><h3>After</h3><p style="margin:0">Improved experience</p><img loading="lazy" class="hb-im" style="margin:12px 0 0" src="assets/hub/img8.webp" width="1688" height="1824" alt="Redesigned home screen with a quick-actions grid" loading="lazy"></div>
+</div>
+<ul style="margin-top:22px">
+<li><b>Better hierarchy:</b> Important content is easier to identify.</li>
+<li><b>Simplified layout:</b> Related information is grouped logically.</li>
+<li><b>Clearer actions:</b> Primary actions stand out from secondary elements.</li>
+<li><b>Consistent patterns:</b> Reusable UI elements create a more predictable experience.</li>
+</ul>
+</section>
+
+<section id="hub-s8">
+<p class="hb-eyebrow">08 · Final experience</p>
+<h2>The Final Experience</h2>
+<p>The redesigned Hub Partner App brings a cleaner and more structured experience to the operational workflows.</p>
+<p>The updated interface focuses on making information more accessible, navigation more intuitive, and interactions easier to understand. By refining the hierarchy and establishing consistent UI patterns, the experience feels more cohesive and purpose-driven.</p>
+<h3>1 · Home screen</h3><img loading="lazy" class="hb-im" src="assets/hub/img9.webp" width="1800" height="839" alt="New home screen with quick actions" loading="lazy">
+<h3>2 · Key operational workflow</h3><img loading="lazy" class="hb-im" src="assets/hub/img10.webp" width="1800" height="839" alt="Chargers list, device details and active charging session" loading="lazy">
+<h3>3 · Details and information organization</h3><img loading="lazy" class="hb-im" src="assets/hub/img11.webp" width="1800" height="839" alt="Session, load and vehicle summary cards" loading="lazy">
+<h3>4 · Management screen: improved structure</h3><img loading="lazy" class="hb-im" src="assets/hub/img12.webp" width="1800" height="839" alt="Pass collection screen with operator net collection and a pass detail card" loading="lazy">
+</section>
+
+<section id="hub-s9">
+<p class="hb-eyebrow">09 · Impact</p>
+<h2>Impact</h2>
+<p>The redesign was focused on improving the overall usability of the Hub Partner App by addressing the friction points in the existing experience.</p>
+<h3 style="margin-top:26px">What the redesign aimed to improve</h3>
+<div class="hb-cols">
+<div class="hb-card"><div class="hb-serif">Clarity</div><p>Make important information easier to understand at a glance.</p></div>
+<div class="hb-card"><div class="hb-serif">Navigation</div><p>Make features easier to locate and access.</p></div>
+<div class="hb-card"><div class="hb-serif">Efficiency</div><p>Reduce unnecessary cognitive effort during operational tasks.</p></div>
+<div class="hb-card"><div class="hb-serif">Consistency</div><p>Build a cohesive and predictable user experience.</p></div>
+</div>
+<p class="hb-note">These are design objectives, not measured results. Add numbers here only if you have usability testing or product metrics.</p>
+</section>
+
+<section id="hub-s10">
+<p class="hb-eyebrow">10 · Reflection</p>
+<h2>What I Learned</h2>
+<p>This project reinforced that designing operational applications requires a different mindset from designing consumer-facing products.</p>
+<p>A visually attractive interface isn’t enough when users depend on an application to complete their everyday tasks. Information architecture, clarity, interaction patterns, and consistency play an equally important role.</p>
+<p>I learned to look beyond individual screens and consider how each design decision contributes to the overall workflow, making the experience more understandable, predictable, and efficient.</p>
+</section>
+
+<section id="hub-s11" class="hb-close">
+<p class="hb-eyebrow">11 · Closing</p>
+<div class="hb-serif">Good design isn’t just about making an app look better. It’s about making the work feel easier.</div>
+<p>Through this revamp, I focused on transforming an existing operational app into a more intuitive, structured, and user-friendly experience, where clarity and usability drive every design decision.</p>
+</section>
+</div>
+</div>
+
+</div>
+<section class="cs-next" style="background:var(--red);color:#fff;text-align:center;padding:64px 20px"><p style="margin:0 auto 20px;max-width:none;font:clamp(24px,2.6vw,32px)/1.3 var(--script);color:#fff">What's next? Let's create it together.</p><a href="#massive-charging" style="display:inline-block;background:#fff;color:var(--red);font:500 15px 'DM Sans',sans-serif;padding:14px 24px;text-decoration:none;margin:4px">Next: Massive Charging case study</a> <a href="#work" style="display:inline-block;border:1.5px solid #fff;color:#fff;font:500 15px 'DM Sans',sans-serif;padding:12.5px 24px;text-decoration:none;margin:4px">Back to all work</a></section>
+</main>
+<main id="vInv" hidden>
+<style>
+#vInv .gx-pg{font-family:Urbanist,'DM Sans',sans-serif;background:#fff;color:#1F1F1F;line-height:1.7;font-size:17px}
+#vInv .gx-wrap{max-width:1340px;margin:0 auto;padding:48px 40px;box-sizing:border-box;display:flex;gap:56px;flex-wrap:wrap;align-items:flex-start}
+#vInv .gx-side{flex:0 0 320px;position:sticky;top:24px}
+#vInv .gx-main{flex:1 1 560px;min-width:0}
+#vInv .gx-chip{display:inline-block;background:#E8EFFB;color:#0B3D91;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin:0 8px 8px 0}
+#vInv .gx-box{border:1px solid #E3E3E0;border-radius:24px;padding:24px 28px;margin-top:24px}
+#vInv .gx-lb{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3A3A38;margin:20px 0 8px}
+#vInv .gx-lb:first-child{margin-top:0}
+#vInv .gx-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E3E3E0;font-size:15px;color:#4A4A45}
+#vInv .gx-row:last-child{border:0}
+#vInv .gx-row b{font-weight:700;color:#1F1F1F}
+#vInv .gx-kk{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4A4A45;margin:0 0 8px}
+#vInv h1{font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 40px;font-weight:700}
+#vInv h2{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 20px;font-weight:700}
+#vInv h3{font-size:20px;margin:0 0 8px;font-weight:600}
+#vInv h1,#vInv h2,#vInv h3,#vInv .gx-q,#vInv .gx-stat{font-family:Sora,Urbanist,sans-serif}
+#vInv .gx-sec{padding-top:72px}
+#vInv p{margin:0 0 16px;color:#55554F;max-width:780px}
+#vInv p b{color:#1F1F1F;font-weight:700}
+#vInv ul{margin:0 0 16px;padding-left:20px;color:#55554F}
+#vInv li{margin-bottom:6px}
+#vInv .gx-card{background:#F5F5F3;border-radius:28px;padding:32px;margin:24px 0}
+#vInv .gx-card .gx-t{font-size:15px;font-weight:700;margin-bottom:12px}
+#vInv .gx-q{font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.015em;color:#1F1F1F;margin:0;max-width:none}
+#vInv .gx-g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0}
+#vInv .gx-g .gx-card{margin:0}
+#vInv .gx-dot{width:48px;height:48px;border-radius:50%;background:#DCE7FA;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0B3D91;margin-bottom:20px}
+#vInv .gx-stat{font-size:40px;font-weight:700;letter-spacing:-.02em;color:#0B4DB0;line-height:1.1}
+#vInv .gx-sub{font-size:15px;color:#4A4A45;margin:0}
+#vInv .gx-im{width:100%;height:auto;display:block;border-radius:28px;margin:24px 0;border:1px solid #E3E3E0;box-sizing:border-box}
+#vInv .gx-tag{display:inline-block;background:#FFF3CD;color:#6b4e00;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+#vInv{background:#fff}
+#vInv .gx-back{display:inline-flex;align-items:center;gap:8px;font:500 15px 'DM Sans',sans-serif;color:var(--red);text-decoration:none;padding:10px 16px;border:1.5px solid var(--red);transition:.2s;margin:24px 0 0 max(80px,calc((100% - 1340px)/2 + 80px))}
+#vInv .gx-back:hover{background:var(--red);color:#fff}
+#vInv .gx-g .gx-card{transition:transform .3s,box-shadow .3s}
+#vInv .gx-g .gx-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+#vInv .gx-side{top:96px}
+@media(max-width:760px){#vInv .gx-side{position:static;flex-basis:100%}#vInv .gx-wrap{padding:32px 20px}#vInv .gx-back{margin-left:20px}}
+
+</style>
+<a class="gx-back" href="#work">&larr; Back to work</a>
+<div class="gx-pg"><div class="gx-wrap"><div class="gx-wrap">
+
+<aside class="gx-side">
+<div><span class="gx-chip">Warehouse Ops</span><span class="gx-chip">Product Design</span><span class="gx-chip">Domain Research</span></div>
+<div class="gx-box">
+<div class="gx-lb">Duration</div><div class="gx-row"><span>2 month</span></div>
+
+<div class="gx-lb">Role</div><div class="gx-row"><span>Product Designer, end-to-end</span></div>
+<div class="gx-lb">Platform</div><div class="gx-row"><span>Web, desktop</span></div>
+<div class="gx-lb">User</div><div class="gx-row"><span>Warehouse Operations Manager</span></div>
+<div class="gx-lb">Design scope</div>
+<div class="gx-row"><span>Core problem</span><b>1</b></div>
+<div class="gx-row"><span>Zone states</span><b>5</b></div>
+<div class="gx-row"><span>Compatibility checks</span><b>4</b></div>
+<div class="gx-lb">Tools</div><div class="gx-row"><span>Figma, Figjam, cluade</span></div>
+</div>
+</aside>
+
+<div class="gx-main">
+<img class="gx-im" src="assets/gx/dashboard.webp" loading="lazy" alt="GodownX dashboard: warehouse overview, needs attention, zone map and pending allocations" style="margin-top:0">
+<p class="gx-kk" style="margin-top:40px">Warehouse operations · Web app · Concept</p>
+<h1 style="font-size: 40px">Designing GodownX to help Ops find the right warehouse space for the right tenant</h1>
+
+<p class="gx-kk">Overview</p>
+<p>GodownX is a warehouse space allocation and monitoring tool for operations managers at Central Warehouse, Kochi. It brings every zone, tenant and availability into one place.</p>
+<p><b>I designed the product to help Ops quickly find, evaluate and allocate suitable warehouse space, and to keep watching how that space is used afterwards.</b></p>
+<p><b>My contribution:</b> domain research, problem framing, scoping, user flow, interface design for the dashboard, warehouse map, allocation and tenant monitoring screens, and the visual language.</p>
+
+<div class="gx-sec"><h2>Why it mattered</h2>
+<div class="gx-card"><p class="gx-q">The problem is not just finding empty space; it is finding the right space for the right tenant.</p></div>
+<div class="gx-g">
+<div class="gx-card"><div class="gx-dot">1</div><h3 class="gx-q" style="font-size:30px">Challenge</h3><p class="gx-sub" style="margin-top:12px">Allocation lives in spreadsheets, WhatsApp and manual floor plans, so availability, requirements and compatibility are fragmented.</p></div>
+<div class="gx-card"><div class="gx-dot">2</div><h3 class="gx-q" style="font-size:30px">Insight</h3><p class="gx-sub" style="margin-top:12px">Empty space does not always mean suitable space. Goods have different storage and compatibility needs.</p></div>
+<div class="gx-card"><div class="gx-dot">3</div><h3 class="gx-q" style="font-size:30px">Outcome</h3><p class="gx-sub" style="margin-top:12px">One clear view to find, match and monitor space, with the Ops Manager making the final call.</p></div>
+</div>
+</div>
+
+<div class="gx-sec"><p class="gx-kk">Problem</p><h2>The Challenge</h2>
+<p>Ops teams struggle to allocate the right zone because availability, tenant requirements and compatibility information are fragmented. <b>The challenge wasn't building a full warehouse system. It was helping Ops make one decision well: where should this tenant go?</b></p>
+<div class="gx-card"><div class="gx-t">Design question</div><p class="gx-q">How might we help Ops quickly find, evaluate and allocate suitable warehouse space without juggling disconnected tools?</p></div>
+</div>
+
+<div class="gx-sec"><p class="gx-kk">Research</p><h2>Quick Market and Domain Research</h2>
+<p>I looked at how warehouse allocation is usually handled and what Ops teams need to see to decide with confidence.</p>
+<div class="gx-g">
+<div class="gx-card"><h3>Scattered tools</h3><p class="gx-sub">Allocation is often managed using spreadsheets, WhatsApp and manual floor plans.</p></div>
+<div class="gx-card"><h3>Suitability</h3><p class="gx-sub">Empty space does not always mean suitable space. Different goods have different storage and compatibility requirements.</p></div>
+<div class="gx-card"><h3>After allocation</h3><p class="gx-sub">Space usage needs to be monitored once a tenant moves in.</p></div>
+<div class="gx-card"><h3>Visibility</h3><p class="gx-sub">Ops teams need quick visibility into conflicts and available zones.</p></div>
+</div></div>
+
+<div class="gx-sec"><p class="gx-kk">Scope</p><h2>Narrowing the Problem</h2>
+<p>Instead of trying to design a complete warehouse management system, <b>I focused on one core problem: warehouse space allocation and monitoring.</b></p>
+<div class="gx-g">
+<div class="gx-card"><div class="gx-t">Broad</div><p class="gx-q" style="font-size:22px">Warehouse management</p></div>
+<div class="gx-card" style="background:#0B4DB0"><div class="gx-t" style="color:#DCE7FA">Focused</div><p class="gx-q" style="font-size:22px;color:#fff">Space allocation and monitoring</p></div>
+</div>
+<div class="gx-card"><div class="gx-t">Assumptions</div>
+<ul style="margin:0"><li>Each zone has a defined size and status.</li><li>Tenants have storage requirements.</li><li>Some goods cannot be stored near each other.</li><li>The Ops Manager makes the final allocation decision.</li></ul></div>
+</div>
+
+<div class="gx-sec"><p class="gx-kk">Strategy</p><h2>My Design Approach</h2>
+<div class="gx-g">
+<div class="gx-card"><div class="gx-dot">1</div><h3>Find</h3><p class="gx-sub">One live view of every zone, tenant and status, so Ops sees what is free and what needs attention.</p></div>
+<div class="gx-card"><div class="gx-dot">2</div><h3>Match</h3><p class="gx-sub">Recommend a tenant for a zone and run compatibility checks before anything is confirmed.</p></div>
+<div class="gx-card"><div class="gx-dot">3</div><h3>Monitor</h3><p class="gx-sub">Compare allocated space with current usage and surface overuse early.</p></div>
+</div></div>
+
+<div class="gx-sec"><p class="gx-kk">User flow</p><h2>Mapping the Allocation Journey</h2>
+<p>Before individual screens, I mapped how an Ops Manager moves from a request to a confirmed allocation.</p>
+<div class="gx-g">
+<div class="gx-card"><h3>1 · Dashboard</h3><p class="gx-sub">See what needs attention today.</p></div>
+<div class="gx-card"><h3>2 · Select tenant</h3><p class="gx-sub">Pick the tenant waiting for space.</p></div>
+<div class="gx-card"><h3>3 · Enter requirements</h3><p class="gx-sub">Size and storage needs.</p></div>
+<div class="gx-card"><h3>4 · Check fit</h3><p class="gx-sub">Availability and compatibility.</p></div>
+<div class="gx-card"><h3>5 · Recommended zones</h3><p class="gx-sub">Best matches first.</p></div>
+<div class="gx-card"><h3>6 · Select zone</h3><p class="gx-sub">Choose the right space.</p></div>
+<div class="gx-card"><h3>7 · Confirm allocation</h3><p class="gx-sub">Review and confirm.</p></div>
+</div></div>
+
+<div class="gx-sec"><p class="gx-kk">Design process</p><h2>01 · The Dashboard</h2>
+<div class="gx-card"><p class="gx-q">The first screen should answer one simple question: what needs my attention today?</p></div>
+<p>The dashboard opens with live capacity, then a "needs attention" area for allocation conflicts, space overuse alerts, zones becoming available and compatibility issues. A compact zone map and a pending allocations table sit below, each with a clear next action.</p>
+<ul><li>Live capacity cards for zones, occupancy, availability and utilization</li><li>Priority items grouped and marked for review</li><li>Pending allocations with Review, Resolve and Allocate actions</li></ul>
+</div>
+
+<div class="gx-sec"><h2>02 · Warehouse Map</h2>
+<p>Ops can see every zone, tenant and availability in one place. Status colours and a legend make the layout scannable, and selecting a zone opens a panel with its size, a recommended tenant, compatibility checks and key details.</p>
+<img class="gx-im" src="assets/gx/map.webp" loading="lazy" alt="Warehouse map with colour-coded zones and a selected zone panel showing a recommended tenant and compatibility checks">
+<ul><li>Five zone states: available, occupied, reserved, blocked and inspection</li><li>Filters and search to narrow down zones</li><li>A selected-zone panel with Allocate zone as the primary action</li></ul></div>
+
+<div class="gx-sec"><h2>03 · Allocate Zone</h2>
+<p>Empty space is not enough, so the allocation screen starts with the recommended tenant and a zone match score. It then runs four checks: food compatibility, correct size, loading access and no restricted goods nearby. <b>The Ops Manager reviews everything and confirms, so the final decision stays human.</b></p>
+<img class="gx-im" src="assets/gx/allocate.webp" loading="lazy" alt="Allocate zone screen with recommended tenant, allocation details and four passed compatibility checks">
+<div class="gx-card"><div class="gx-t">Design decision</div><p class="gx-q">A recommendation should earn trust by showing its reasoning, so every check is visible before Ops confirms.</p></div></div>
+
+<div class="gx-sec"><h2>04 · Tenant Overview</h2>
+<p>Allocation does not end at confirmation. The tenant overview compares allocated space with current usage, shows a utilization bar against the limit, and lists allocated zones and recent activity. When a tenant goes over, a usage alert appears with the next actions right beside it.</p>
+<img class="gx-im" src="assets/gx/tenant.webp" loading="lazy" alt="Tenant overview with space utilization, allocated zones, a usage alert and recent activity">
+<ul><li>Allocated versus current usage at a glance</li><li>A clear over-allocation state with the amount beyond the limit</li><li>Review allocation and Request space clearance actions, recorded in an activity log</li></ul></div>
+
+<div class="gx-sec"><p class="gx-kk">System</p><h2>Building a Clear Visual Language</h2>
+<p>I kept the interface clean and minimal, with structured cards, status indicators and visual cues, so Ops can spot availability, conflicts and alerts without visual noise.</p>
+<div class="gx-g">
+<div class="gx-card"><h3>Typography</h3><p class="gx-sub">Sora for headings and key information gives a modern, confident feel. Urbanist handles supporting text for readability and hierarchy.</p></div>
+<div class="gx-card"><h3>Colour</h3><p class="gx-sub">Blue and black create trust, clarity and reliability, a professional look for an internal operations platform.</p></div>
+<div class="gx-card"><h3>Components</h3><p class="gx-sub">Cards, status chips, tabs and tables repeat across screens.</p></div>
+<div class="gx-card"><h3>Principle</h3><p class="gx-sub">Clarity over complexity, so Ops can decide quickly and confidently.</p></div>
+</div></div>
+
+<div class="gx-sec"><p class="gx-kk">Reflection</p><h2>Challenges I Faced</h2>
+<p>The biggest challenge was scope. A warehouse system can grow endlessly, so I had to decide what not to design. Narrowing to space allocation and monitoring let me cover the full loop of finding, matching and monitoring instead of many shallow screens.</p>
+<h2 style="margin-top:56px">What I Learned</h2>
+<p>A good recommendation needs visible reasoning, and a good dashboard shows what to do next, not just numbers. Designing for an operations manager meant removing anything that did not help them decide.</p>
+<div class="gx-card"><p class="gx-q">Good operations design isn't about showing more data. It's about showing the right information at the moment of decision.</p></div>
+<h2 style="margin-top:56px">What's Next?</h2>
+<p>I would validate the flow with real warehouse operations managers, test how they trust the recommended zone and match score, and explore how compatibility rules could be configured per warehouse.</p>
+</div>
+</div>
+</div></div>
+<section style="background:var(--red);color:#fff;text-align:center;padding:64px 20px"><p style="margin:0 auto 20px;font:clamp(24px,2.6vw,32px)/1.3 var(--script);color:#fff">What's next? Let's create it together.</p><a href="#hub-operator" style="display:inline-block;background:#fff;color:var(--red);font:500 15px 'DM Sans',sans-serif;padding:14px 24px;text-decoration:none;margin:4px">Next: Hub Partner App case study</a> <a href="#work" style="display:inline-block;border:1.5px solid #fff;color:#fff;font:500 15px 'DM Sans',sans-serif;padding:12.5px 24px;text-decoration:none;margin:4px">Back to all work</a></section>
+</main>
+<main id="vAbout" hidden>
+<style>
+#vAbout .ab1 .wrap{display:grid;grid-template-columns:minmax(0,736px) 315px;gap:88px;align-items:center;padding:24px 98px 100px 93px}
+#vAbout .q{font:500 32px/36px 'TASA Orbiter','DM Sans',sans-serif;color:#0c0c0c;margin:0 0 36px;max-width:640px}
+#vAbout .q mark{background:rgba(207,156,125,.59);color:inherit;padding:0 2px}
+#vAbout .ab1 p.b{font:20px/36px var(--script);color:#272727;margin:0 0 36px}
+#vAbout .ab1 p.b:last-child{margin:0}
+#vAbout .por{width:315px;height:406px;object-fit:cover;object-position:50% 40%;display:block;background:#d9d9d9;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+#vAbout .por:hover{transform:rotate(-2deg) translateY(-6px);box-shadow:0 20px 30px rgba(0,0,0,.12)}
+#vAbout .ab2{background:url(assets/about-paper.jpg) center/cover}
+#vAbout .ab2 .wrap{aspect-ratio:1330/841;container-type:inline-size}
+#vAbout .ab2 h2{position:absolute;left:0;right:0;top:15.8%;margin:0;text-align:center;font:500 max(34px,4.5cqw)/1.28 'TASA Orbiter','DM Sans',sans-serif;color:#0c0c0c}
+#vAbout .ab2 .sub{position:absolute;left:50%;top:26.5%;transform:translateX(-50%);width:min(769px,90%);margin:0;text-align:center;font:max(18px,1.81cqw)/1.16 var(--script);color:#272727}
+#vAbout .gal{position:absolute;left:0;right:0;top:38%;bottom:4%;overflow:hidden}
+#vAbout .track{display:flex;align-items:flex-start;gap:clamp(28px,4cqw,56px);width:max-content;height:100%;padding:0 clamp(18px,2.5cqw,36px);animation:marq 90s linear infinite}
+#vAbout .gal:hover .track{animation-play-state:paused}
+@keyframes marq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#vAbout .ph{margin:0;flex:none;margin-top:calc(var(--y) * .9cqw);padding:2.5cqw 1cqw}
+#vAbout .ph div{width:max(150px,calc(var(--w) * 1cqw));height:max(155px,calc(var(--h) * 1cqw));background:#d9d9d9;transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+#vAbout .ph:hover div{transform:rotate(0) scale(1.05);box-shadow:0 22px 34px rgba(0,0,0,.16)}
+#vAbout .ph div{overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.12);border:6px solid #fff}
+#vAbout .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#vAbout .ab3{background:var(--red);color:#fff}
+#vAbout .ab3 .wrap{min-height:348px;display:flex;flex-direction:column;justify-content:flex-end;gap:11px;padding:0 65px 83px}
+#vAbout .ab3 p,#vAbout .ab3 a{margin:0;font:32px/1.35 var(--script);color:#fff;text-decoration:none}
+#vAbout .ab3 a{background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;transition:background-size .3s;align-self:flex-start}
+#vAbout .ab3 a:hover{background-size:100% 2px}
+@media(max-width:900px){#vAbout .ab1 .wrap{grid-template-columns:1fr;padding:24px 24px 64px;gap:40px}#vAbout .por{width:min(315px,100%);justify-self:center}#vAbout .q{font-size:26px;line-height:1.3}#vAbout .ab1 p.b{font-size:19px;line-height:32px}}
+@media(max-width:700px){#vAbout .ab2 .wrap{aspect-ratio:auto;padding:56px 20px 40px}#vAbout .ab2 h2,#vAbout .ab2 .sub{position:static;transform:none;width:auto;margin:0 auto 12px}
+#vAbout .gal{position:relative;top:auto;bottom:auto;height:260px;margin:32px -20px 0}
+#vAbout .ab3 .wrap{padding:64px 24px;min-height:0}#vAbout .ab3 p,#vAbout .ab3 a{font-size:24px}}
+</style>
+<section class="ab1"><div class="wrap">
+  <div>
+    <p class="q">"If ideas had colours, mine would <mark>never stay</mark> in one palette."</p>
+    <p class="b">Somewhere between bold experiments, unexpected details, and endless curiosity, I found my love for design. I enjoy looking at problems from different perspectives, questioning the obvious, and finding beauty in things that others might overlook.</p>
+    <p class="b">With a background in Computer Science and a mind that loves to explore, I bring together logic and creativity to turn abstract ideas into meaningful experiences. I'm drawn to the process of making complicated things feel simple, ordinary interactions feel effortless, and good ideas come to life.</p>
+  </div>
+  <img class="por" src="assets/ishita.jpg" alt="Ishita smiling, seated in a café under a canopy of red blossoms">
+</div></section>
+<section class="ab2"><div class="wrap">
+  <h2>Beyond the screen</h2>
+  <p class="sub">I'm inspired by travel, photography, art, and the little details of everyday life. After all, inspiration rarely follows a design brief.</p>
+  <div class="gal"><div class="track"><figure class="ph" style="--w:23.68;--h:24.44;--r:10.45deg;--y:0"><div><img src="assets/beyond/b1.jpg" alt="Road carved under an overhanging cliff in the mountains" loading="lazy"></div></figure><figure class="ph" style="--w:16.59;--h:17.12;--r:-3.9deg;--y:9"><div><img src="assets/beyond/b2.jpg" alt="Mountain valley collage: Dear Mountains, I left a piece of my heart here" loading="lazy"></div></figure><figure class="ph" style="--w:19.35;--h:19.97;--r:-6.25deg;--y:1"><div><img src="assets/beyond/b3.jpg" alt="Sitting at a viewpoint under prayer flags at sunset" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:8.24deg;--y:3"><div><img src="assets/beyond/b4.jpg" alt="Bare tree silhouetted against an evening sky" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:10.45deg;--y:0"><div><img src="assets/beyond/b5.jpg" alt="Arms open in front of a waterfall" loading="lazy"></div></figure><figure class="ph" style="--w:16.59;--h:17.12;--r:-3.9deg;--y:9"><div><img src="assets/beyond/b6.jpg" alt="Holding a handful of snow on a mountain trail" loading="lazy"></div></figure><figure class="ph" style="--w:19.35;--h:19.97;--r:-6.25deg;--y:1"><div><img src="assets/beyond/b7.jpg" alt="Petting a goat on a sunny hillside" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:8.24deg;--y:3"><div><img src="assets/beyond/b8.jpg" alt="Sitting on a river boulder under a bright sky" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:10.45deg;--y:0"><div><img src="assets/beyond/b9.jpg" alt="Smiling in a red jacket and Himachali cap before snowy peaks" loading="lazy"></div></figure><figure class="ph" style="--w:16.59;--h:17.12;--r:-3.9deg;--y:9"><div><img src="assets/beyond/b10.jpg" alt="Mirror selfie holding a yellow helmet at a go-kart track" loading="lazy"></div></figure><figure class="ph" style="--w:19.35;--h:19.97;--r:-6.25deg;--y:1"><div><img src="assets/beyond/b11.jpg" alt="Sitting on a swing in a heritage-style café" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:8.24deg;--y:3"><div><img src="assets/beyond/b12.jpg" alt="Turquoise river running through a green valley" loading="lazy"></div></figure><span class="dup" aria-hidden="true" style="display:contents"><figure class="ph" style="--w:23.68;--h:24.44;--r:10.45deg;--y:0"><div><img src="assets/beyond/b1.jpg" alt="Road carved under an overhanging cliff in the mountains" loading="lazy"></div></figure><figure class="ph" style="--w:16.59;--h:17.12;--r:-3.9deg;--y:9"><div><img src="assets/beyond/b2.jpg" alt="Mountain valley collage: Dear Mountains, I left a piece of my heart here" loading="lazy"></div></figure><figure class="ph" style="--w:19.35;--h:19.97;--r:-6.25deg;--y:1"><div><img src="assets/beyond/b3.jpg" alt="Sitting at a viewpoint under prayer flags at sunset" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:8.24deg;--y:3"><div><img src="assets/beyond/b4.jpg" alt="Bare tree silhouetted against an evening sky" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:10.45deg;--y:0"><div><img src="assets/beyond/b5.jpg" alt="Arms open in front of a waterfall" loading="lazy"></div></figure><figure class="ph" style="--w:16.59;--h:17.12;--r:-3.9deg;--y:9"><div><img src="assets/beyond/b6.jpg" alt="Holding a handful of snow on a mountain trail" loading="lazy"></div></figure><figure class="ph" style="--w:19.35;--h:19.97;--r:-6.25deg;--y:1"><div><img src="assets/beyond/b7.jpg" alt="Petting a goat on a sunny hillside" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:8.24deg;--y:3"><div><img src="assets/beyond/b8.jpg" alt="Sitting on a river boulder under a bright sky" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:10.45deg;--y:0"><div><img src="assets/beyond/b9.jpg" alt="Smiling in a red jacket and Himachali cap before snowy peaks" loading="lazy"></div></figure><figure class="ph" style="--w:16.59;--h:17.12;--r:-3.9deg;--y:9"><div><img src="assets/beyond/b10.jpg" alt="Mirror selfie holding a yellow helmet at a go-kart track" loading="lazy"></div></figure><figure class="ph" style="--w:19.35;--h:19.97;--r:-6.25deg;--y:1"><div><img src="assets/beyond/b11.jpg" alt="Sitting on a swing in a heritage-style café" loading="lazy"></div></figure><figure class="ph" style="--w:23.68;--h:24.44;--r:8.24deg;--y:3"><div><img src="assets/beyond/b12.jpg" alt="Turquoise river running through a green valley" loading="lazy"></div></figure></span></div></div>
+</div></section>
+<section class="ab3"><div class="wrap">
+  <p>What's next? Let's create it together.</p>
+  <a href="mailto:ishita9839@gmail.com">ishita9839@gmail.com</a>
+</div></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const work=[
+  {k:'r c',t:'B2C • Massive charging Ecosystem',tag:'Live on the Play Store for a growing EV user base',cap:'Charging experience designed to feel as seamless as a fuel stop',img:'assets/mc-bw-hd.jpg',alt:'Two phones showing the Massive Charging app map and charger list',img2:'assets/mc-color-hd.jpg',b:['View case study','View on Playstore'],cs:'#massive-charging',ps:'https://play.google.com/store/apps/details?id=in.one.charging&pcampaignid=web_share'},
+  {k:'u',t:'B2B • Hub Operator App',tag:'Live on the Play Store for Powering Seamless Hub Operations',cap:'Empowering Operators with Real-Time Operational Control.',img:'assets/hub-bw-hd.jpg',img2:'assets/hub-color-hd.jpg',alt:'Hub Partner app screens on three phones: quick actions, pass collection and available chargers',b:['View case study','View on Playstore'],cs:'#hub-operator',ps:'https://play.google.com/store/apps/details?id=com.massive.technician.support&pcampaignid=web_share'},
+  {k:'r c',t:'B2B • Inventory management system',tag:'',cap:'A Centralized Platform for Smarter Inventory Operations.',img:'assets/gx/godownx-poster.jpg',vid:'assets/gx/godownx-loop.mp4',alt:'GodownX screens: dashboard, warehouse map, allocate zone and tenant overview',b:['View case study'],cs:'#inventory'},
+  {k:'u fms',t:'SaaS • Fleet management system',tag:'',cap:'A Smarter Way to Track, Manage, and Optimize Your Fleet',img:'assets/fms.jpg',alt:'Blurred laptop showing a fleet dashboard',b:[],soon:true}
+];
+const jobs=[['Product Designer','Aug 2025 - present',1],['UI/UX Designer','July 2024 - July 2025'],['UI/UX Designer Intern','Mar 2024 - July 2024'],['UI/UX Designer Intern','Jan 2024 - Mar 2024']];
+
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+rail.innerHTML=work.map((w,i)=>`<article class="card ${w.k}" aria-label="${w.t}">
+  <div class="img">${w.vid?`<video src="${w.vid}" poster="${w.img}" autoplay muted loop playsinline preload="auto" aria-label="${w.alt}"></video>`:`<img src="${w.img}" alt="${w.alt}" loading="${i?'lazy':'eager'}">${w.img2?`<img class="col" src="${w.img2}" alt="" aria-hidden="true" loading="${i?'lazy':'eager'}">`:''}`}</div>
+  <div class="bl"></div><div class="bb"></div>
+  <h3>${w.t}</h3>${w.tag?`<p class="tag">${w.tag}</p>`:''}
+  <p class="cap">${w.cap}</p>
+  <div class="btns">${w.soon?'<a class="off" aria-disabled="true">Coming soon</a>':w.b.map(b=>b==='View on Playstore'&&w.ps?`<a href="${w.ps.replace(/&/g,'&amp;')}" target="_blank" rel="noopener">View on Play Store</a>`:b==='View case study'&&w.cs?`<a href="${w.cs}">${b}</a>`:`<a href="#case" data-soon="${b}">${b}</a>`).join('')}</div>
+</article>`).join('');
+dots.innerHTML=work.map((w,i)=>`<button aria-label="Project ${i+1}"><i></i></button>`).join('');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)rail.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+const cards=[...rail.children],db=[...dots.children],prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));rail.scrollTo({left:cards[i].offsetLeft-(rail.clientWidth-cards[i].offsetWidth)/2,behavior:'smooth'})};
+const mark=i=>{cur=i;cards.forEach((c,j)=>c.classList.toggle('cur',j===i));db.forEach((b,j)=>b.setAttribute('aria-current',j===i));prev.disabled=i===0;next.disabled=i===cards.length-1};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>.6)mark(cards.indexOf(e.target))}),{root:rail,threshold:[.6]});
+cards.forEach(c=>io.observe(c));mark(0);
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+db.forEach((b,i)=>b.onclick=()=>go(i));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+
+document.getElementById('rows').innerHTML=jobs.map(j=>`<li class="row${j[2]?' now':''}"><h3>${j[0]}</h3><div class="d">${j[1]}</div></li>`).join('');
+
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2400)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(a){e.preventDefault();say(a.dataset.soon+' is coming soon');nav.classList.remove('open')}});
+
+
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.links a[data-s]').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const links=[...document.querySelectorAll('.links a[data-s]')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vHome.hidden){const id=e.target.id==='experience'?'work':e.target.id;links.forEach(l=>l.classList.toggle('on',l.dataset.s===id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('[data-sec]').forEach(s=>so.observe(s));
+
+const st=document.getElementById('stack');
+st.addEventListener('click',()=>{st.classList.toggle('peek');if(st.classList.contains('peek'))say('Hi there!')});
+st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();st.click()}});
+const vHome=document.getElementById('vHome'),vBloom=document.getElementById('vBloom');
+const vCase=document.getElementById('vCase'),vHub=document.getElementById('vHub'),vInv=document.getElementById('vInv'),vAbout=document.getElementById('vAbout');
+const views={'digital-bloom':vBloom,'massive-charging':vCase,'hub-operator':vHub,'inventory':vInv,'about-me':vAbout};
+const route=()=>{const h=location.hash.slice(1);const el=h&&document.getElementById(h);
+  let v=views[h]||(el&&el.closest('#vBloom,#vCase,#vHub,#vInv,#vAbout,#vHome'))||vHome;
+  const changed=v.hidden;[vHome,vBloom,vCase,vHub,vInv,vAbout].forEach(x=>x.hidden=x!==v);
+  links.forEach(l=>l.classList.toggle('on',(v===vBloom&&l.dataset.s==='digital-bloom')||(v===vAbout&&l.dataset.s==='about-me')));
+  if(views[h]){if(changed)scrollTo(0,0)}else if(el)requestAnimationFrame(()=>el.scrollIntoView());
+  nav.classList.remove('open')};
+addEventListener('hashchange',route);route();
+const board=document.getElementById('board');let zTop=10;
+board.querySelectorAll('.pc').forEach(pc=>{let sx,sy,ox=0,oy=0;
+  pc.addEventListener('pointerdown',e=>{pc.setPointerCapture(e.pointerId);pc.classList.add('drag');pc.style.zIndex=++zTop;sx=e.clientX-ox;sy=e.clientY-oy});
+  pc.addEventListener('pointermove',e=>{if(!pc.classList.contains('drag'))return;ox=e.clientX-sx;oy=e.clientY-sy;pc.style.translate=ox+'px '+oy+'px'});
+  const up=()=>pc.classList.remove('drag');pc.addEventListener('pointerup',up);pc.addEventListener('pointercancel',up);
+  pc.reset=()=>{ox=oy=0;pc.style.transition='translate .5s cubic-bezier(.2,.8,.2,1)';pc.style.translate='0 0';setTimeout(()=>pc.style.transition='',520)}});
+document.getElementById('tidy').onclick=()=>board.querySelectorAll('.pc').forEach(pc=>pc.reset());
+{const row=document.querySelector('.bl-work .cards'),wide=matchMedia('(hover:hover) and (min-width:960px)');
+document.querySelectorAll('.pc3.x').forEach(c=>{const v=c.querySelector('.ext video');
+c.addEventListener('mouseenter',()=>{if(wide.matches){const r=c.getBoundingClientRect(),cur=new DOMMatrix(getComputedStyle(row).transform).m41,over=r.left-cur+860-(innerWidth-40);row.style.transform=over>0?`translateX(${-over}px)`:''}if(v){const p=v.play();if(p)p.catch(()=>{})}});
+c.addEventListener('mouseleave',()=>{row.style.transform='';if(v){v.pause();try{v.currentTime=0}catch(e){}}})})}
+}
+</script>
+</body>
 </html>

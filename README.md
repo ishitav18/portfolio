@@ -1,3 +1,5 @@
+> **Live site:** the published site at https://ishitadesigns.in is now the hand-built portfolio in [`docs/`](docs/) (plain HTML/CSS/JS, no build step). Edit `docs/index.html` and `docs/assets/` directly. The React/Vite source below is the old site and is no longer published — don't run `vite build`, it would overwrite `docs/`.
+
 # Ishita — Portfolio
 
 Single-page portfolio built with **React + Vite + Tailwind CSS v4 + GSAP**.
